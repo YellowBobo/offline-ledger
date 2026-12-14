@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; font-src 'none'; form-action 'none'; base-uri 'none'">
+<title>行账 · 离线消费记录</title><link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="layout">
+<aside class="brand"><div class="wordmark"><span class="mark">行</span><span>行账<small>LOCAL, ALWAYS.</small></span></div><h1>把旅途留下，<br>把数据留在本机。</h1><p>付款事实、消费类别和行程归属，<br>各自清楚，也随时可以纠正。</p><div class="brand-note"><span class="dot"></span>零网络权限 · 无云端 · 无广告</div><div class="capability"><b>第一版的能力边界</b><p>Android 授权后读取可访问的付款页面文字。不含截图 OCR，不保证受保护页面或无文字页面可识别。</p></div></aside>
+<main class="app">
+<header><div><span class="eyebrow">YOUR OFFLINE LEDGER</span><h2>行账</h2></div><span class="privacy">仅在本机</span></header>
+<div id="mode-banner" class="notice"></div>
+<div id="fatal" class="notice danger" hidden></div>
+<nav class="tabs" aria-label="主导航"><button type="button" data-tab="ledger" class="active">账本</button><button type="button" data-tab="trips">行程</button><button type="button" data-tab="recognize">识别</button><button type="button" data-tab="settings">设置</button></nav>
+<section id="panel-ledger" class="panel">
+<div class="hero"><div class="hero-head"><span id="scope-name">全部账本</span><select id="scope" aria-label="统计范围"></select></div><p>已入账净消费 <small id="currency-label">CNY</small></p><div class="total" id="net-total">¥0.00</div><div class="hero-foot"><span>支出 <b id="expense-total">¥0.00</b></span><span>退款 <b id="refund-total">¥0.00</b></span></div><div id="other-currencies" class="subtle"></div></div>
+<div class="summary"><div><span>待复核</span><b id="review-count">0 笔</b></div><div><span>当前行程</span><b id="active-trip">日常消费</b></div></div>
+<div class="section-heading"><h3>消费记录</h3><div class="head-actions"><button type="button" class="secondary" id="batch-toggle">批量选择</button><button type="button" class="primary" id="add-transaction">＋ 记一笔</button></div></div>
+<div class="filters"><input id="search" type="search" placeholder="搜索商家或类别" aria-label="搜索交易"><select id="status-filter" aria-label="复核状态"><option value="all">全部记录</option><option value="REVIEW">待复核</option><option value="POSTED">已入账</option></select></div>
+<div id="batch-bar" class="batch-bar" hidden><span id="batch-count">已选 0 笔</span><button type="button" class="secondary" id="batch-all">全选</button><button type="button" class="secondary" id="batch-cancel">退出</button><button type="button" class="danger-button" id="batch-delete" disabled>删除所选</button></div>
+<div id="transactions" class="list"></div>
+<div class="legend">已入账与待复核分开统计。资金往来不计入净消费；不同币种不自动折算。</div>
+</section>
+<section id="panel-trips" class="panel" hidden>
+<div class="section-heading"><div><h3>每段旅途，各有归属</h3><p class="subtle">没有进行中行程，也能持续记日常消费。</p></div><button type="button" class="primary" id="add-trip">＋ 新建</button></div>
+<div class="notice">自动按付款时间匹配 [开始, 结束)；单笔手动指定优先，包括提前买的票。新区间不能与已有行程重叠。</div><div id="trips" class="list"></div>
+</section>
+<section id="panel-recognize" class="panel" hidden>
+<div class="section-heading"><h3>付款页面文字识别</h3><span class="tag">离线规则引擎</span></div><p class="subtle">Android 可自动读取已授权应用的可访问文字；这里也能粘贴单笔付款凭证文字进行识别。没有实际截图 OCR。</p>
+<label>来源<select id="receipt-source"><option value="手动粘贴">手动粘贴</option><option value="示例来源">虚构演示来源</option></select></label>
+<label>页面文字<textarea id="receipt-text" rows="9" placeholder="付款成功&#10;商家名称：示例米粉店&#10;实付金额：24.00元&#10;付款时间：2026-12-13 12:30:00&#10;交易单号：DEMO202612130001"></textarea></label>
+<div class="button-row"><button type="button" id="receipt-example" class="secondary">填入虚构示例</button><button type="button" id="parse-receipt" class="primary">识别并处理</button><button type="button" id="scan-list" class="secondary">扫描当前支付宝账单列表</button></div><div id="receipt-result" class="notice" hidden></div>
+<div class="notice">没有明确成功状态不入账；缺少商家或付款时间、退款未关联、疑似重复等情况进入待复核。原页面全文不会保存。</div>
+</section>
+<section id="panel-settings" class="panel" hidden>
+<div class="section-heading"><h3>透明地监测，安全地保存</h3></div>
+<div class="setting-card"><h4>Android 页面监测</h4><p id="monitor-state" class="subtle"></p><div class="checks"><label><input type="checkbox" name="allowed" value="com.tencent.mm">微信的可读付款页面</label><label><input type="checkbox" name="allowed" value="com.eg.android.AlipayGphone">支付宝的可读付款页面</label><label><input type="checkbox" name="allowed" value="com.unionpay">云闪付的可读付款页面</label></div><p class="subtle">只处理你主动勾选的应用；不能读取的页面需要手动补记。不会自动付款或操作其他应用。</p><div class="button-row"><button type="button" id="open-accessibility" class="secondary">打开系统授权</button><button type="button" id="enable-monitor" class="primary">开始监测</button><button type="button" id="stop-monitor" class="secondary">停止</button></div></div>
+<div class="setting-card"><h4>后台保活</h4><p class="subtle">系统重连、系统杀进程或手机重启后，监测是否需要手动重新开启。默认关闭，避免“偷偷恢复”。</p><label class="checkbox-label"><input type="checkbox" id="auto-resume">服务重连/重启后自动恢复监测</label><div class="button-row"><button type="button" id="battery-exempt" class="secondary">加入电池优化白名单</button><button type="button" id="app-settings" class="secondary">打开系统应用设置</button></div><p class="subtle">荣耀 MagicOS：设置 → 应用 → 应用启动管理 → 行账 → 手动管理，允许自启动／关联启动／后台活动；再从最近任务下拉锁定行账。任何应用都无法保证在厂商强制清理下 100% 存活。</p></div>
+<div class="setting-card"><h4>本机数据保护</h4><p>Android 使用 Keystore 密钥和 AES-GCM 加密私有账本，原子写入、并发版本校验；禁止网络请求与云备份，不保存整屏截图或页面原文。</p><p class="subtle">本版没有备份导出、应用生物识别锁或截图 OCR。卸载应用／丢失手机可能无法恢复账本。电脑预览只用页面内存，刷新就清空。</p></div>
+<div class="setting-card"><h4>本地验证与构建</h4><p>项目使用 Java 原生外壳＋内置网页界面，应用无第三方运行时依赖。需要本地 JDK 17、Android SDK 35、Gradle 8.9 和 Android Gradle Plugin 8.7.3 的缓存才能离线打包。</p><code>gradle --offline :app:assembleDebug</code><p class="subtle">当前仅交付源码与交互预览，未生成 APK、未在手机上验证。开启通知授权后，监测状态会通过常驻通知显示。</p></div>
+<div class="section-heading"><h3>最近修改记录</h3><button type="button" class="secondary" id="restore-deleted" hidden>恢复被删交易</button></div><div id="audit" class="list"></div>
+<div class="preview-actions"><button type="button" id="load-demo" class="secondary">载入虚构交互示例</button><span class="subtle">仅电脑预览可用，不覆盖已有记录。</span></div>
+</section>
+<footer>数据不外传 · 判断可纠正 · 归属可追溯</footer>
+</main></div>
+<dialog id="modal"><form id="modal-form"><div class="modal-heading"><h3 id="modal-title"></h3><button type="button" id="close-modal" class="icon-button" aria-label="关闭">×</button></div><div id="modal-body"></div><div id="modal-error" class="notice danger" hidden></div><div class="button-row"><button type="button" id="cancel-modal" class="secondary">取消</button><button type="submit" id="save-modal" class="primary">保存</button></div></form></dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<script src="core.js"></script><script src="repository.js"></script><script src="app.js"></script>
+</body></html>

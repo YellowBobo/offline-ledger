@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources><string name="accessibility_description">仅在你明确开启监测并勾选应用后读取可访问的付款页面文字，用于本机离线记账。不会点击、付款、联网或保存页面全文；密码和验证码页面会跳过。本版不含截图 OCR，无法读取的页面需手动补记。可以在常驻通知或应用设置随时停止。</string></resources>

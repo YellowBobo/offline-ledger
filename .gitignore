@@ -1,0 +1,26 @@
+# Build output
+.gradle/
+build/
+app/build/
+*.iml
+.idea/
+.DS_Store
+
+# Local machine config
+local.properties
+keystore.properties
+*.keystore
+*.jks
+
+# Local logs / temp
+build-out.log
+.tmp/
+
+# Internal notes not for publication (contain personal device/ledger details)
+开发交接.md
+真机验证清单.md
+OCR评估.md
+BUILD.md
+
+# Node
+node_modules/

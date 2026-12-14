@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TsgOOatDRlrlsgMdPkW4vL9gIxK77f2vSXW7lGuMGmM=' 'sha256-N6sSfzER4U9Pkd4kQP+RY22NcCbs+MTTWyTfFusqxps=' 'sha256-wSC6zTWLsKNCmJhxM33v9cuFC+daZq+m45GMrSiGE4M='; style-src 'sha256-qz1TZ7+wsxH+HHUF/yP54Ld1lcM8dQGv/88sJJ6AKYM='; img-src data:; connect-src 'none'; font-src 'none'; form-action 'none'; base-uri 'none'">
+<title>行账 · 离线消费记录</title><style>
+:root{color-scheme:light;--bg:#f4f3ef;--card:#fff;--text:#172b28;--muted:#687874;--line:#e5eae6;--accent:#16715e;--soft:#eaf4ef;--warn:#805919;--warn-bg:#fff5dd;--red:#bd4a43;--green:#187b63;--input:#fafbf8}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.6}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;min-height:42px;border-radius:12px;padding:10px 16px;font-weight:600}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #8fcdb8;outline-offset:2px}button:disabled{opacity:.5;cursor:not-allowed}input,select,textarea{color:var(--text);background:var(--input);border:1px solid var(--line);padding:10px 12px;border-radius:10px;min-width:0;width:100%}textarea{resize:vertical}label{display:block;margin:14px 0 6px;color:var(--muted)}label input,label select,label textarea{display:block;margin-top:6px;color:var(--text)}.layout{display:grid;grid-template-columns:1fr 560px;max-width:1110px;gap:64px;padding:50px 40px;margin:auto}.brand{padding:55px 0;position:sticky;top:30px;align-self:start}.wordmark{display:flex;align-items:center;gap:14px;font-size:27px;font-weight:700;line-height:1.3}.mark{display:grid;place-items:center;width:56px;height:56px;background:var(--accent);color:#fff;border-radius:18px;font-size:26px}.wordmark small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:5px}.brand h1{font-size:38px;line-height:1.5;letter-spacing:-1px;margin:65px 0 20px;font-weight:650}.brand>p{color:var(--muted);font-size:16px;line-height:2}.brand-note{margin:45px 0;font-size:12px;color:var(--muted)}.dot{display:inline-block;width:7px;height:7px;background:var(--accent);border-radius:50%;margin-right:9px}.capability{max-width:340px;border-top:1px solid var(--line);padding-top:22px;font-size:12px;color:var(--muted)}.capability b{color:var(--text)}.app{min-height:850px;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:26px 26px 15px}header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}h2{font-size:26px;letter-spacing:2px;margin:2px 0}h3{font-size:17px;margin:0;font-weight:650}h4{font-size:15px;margin:0 0 10px}.eyebrow{font-size:9px;color:var(--muted);letter-spacing:2px}.privacy,.tag{display:inline-block;background:var(--soft);color:var(--accent);font-size:11px;border-radius:20px;padding:6px 11px;white-space:nowrap}.notice{font-size:12px;background:var(--warn-bg);color:var(--warn);border-radius:12px;padding:12px 14px;margin:12px 0}.notice.danger{color:var(--red);background:#ffedea}.tabs{display:flex;border-bottom:1px solid var(--line);gap:10px;margin:16px 0 22px}.tabs button{flex:1;min-height:45px;padding:10px 5px;border-radius:0;background:transparent;color:var(--muted);border-bottom:2px solid transparent}.tabs .active{color:var(--accent);border-bottom-color:var(--accent)}.hero{background:#183b33;border-radius:20px;color:#e9f7ed;padding:20px 23px}.hero-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px}.hero-head select{width:auto;max-width:185px;font-size:11px;background:#264c42;color:#e9f7ed;border:0}.hero p{font-size:12px;color:#b9d3c6;margin:24px 0 0}.hero p small{float:right;font-size:10px}.total{font-size:46px;font-weight:650;letter-spacing:-1px;line-height:1.35;margin:5px 0 19px;overflow-wrap:anywhere}.hero-foot{display:flex;gap:35px;border-top:1px solid #3b5d51;padding-top:15px;font-size:11px;color:#bad3c5}.hero-foot b{display:block;color:#e9f7ed;font-size:14px;margin-top:3px}.hero .subtle{color:#bad3c5;font-size:11px}.summary{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 25px}.summary>div{background:var(--input);border:1px solid var(--line);border-radius:13px;padding:13px 16px}.summary span{font-size:11px;color:var(--muted);display:block}.summary b{font-size:14px;display:block;margin-top:3px;overflow-wrap:anywhere}.section-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:23px 0 14px}.section-heading p{margin:3px 0}.primary{background:var(--accent);color:#fff;font-size:13px}.secondary{background:var(--soft);color:var(--accent);font-size:13px}.danger-button{background:#ffedea;color:var(--red)}.filters{display:flex;gap:9px;margin-bottom:14px}.filters input{flex:1}.filters select{width:116px;font-size:12px}.list{display:flex;flex-direction:column}.transaction{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:15px 0;background:transparent;color:var(--text);text-align:left;width:100%;border-radius:0}.category-icon{width:40px;height:40px;border-radius:12px;background:var(--soft);color:var(--accent);display:grid;place-items:center;flex-shrink:0;font-size:15px}.tx-main{flex:1;min-width:0}.tx-main strong{display:block;overflow-wrap:anywhere;font-size:14px}.tx-meta{font-size:10px;color:var(--muted);margin-top:5px;display:flex;gap:5px;flex-wrap:wrap}.tx-right{text-align:right;flex-shrink:0}.amount-expense{color:var(--red);font-size:15px;font-weight:650}.amount-refund{color:var(--green);font-size:15px;font-weight:650}.amount-movement{color:var(--muted);font-size:15px;font-weight:650}.badge{font-size:9px;padding:2px 6px;border-radius:5px;background:var(--soft);color:var(--accent)}.badge.warning{background:var(--warn-bg);color:var(--warn)}.empty{padding:44px 20px;text-align:center;background:var(--input);border-radius:16px;color:var(--muted);margin:10px 0}.empty strong{display:block;color:var(--text);font-size:15px;margin-bottom:8px}.empty p{font-size:12px;margin:0}.legend,.subtle{font-size:12px;color:var(--muted)}.legend{margin-top:18px;line-height:1.9}.trip-card{padding:17px;border:1px solid var(--line);border-radius:15px;margin:7px 0}.trip-card .section-heading{margin:0 0 8px}.trip-card h4{margin:0}.trip-card .button-row{margin:12px 0 0}.trip-total{font-size:24px;font-weight:650;margin:10px 0}.button-row{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0}.setting-card{padding:18px;border:1px solid var(--line);border-radius:15px;margin:14px 0}.setting-card p{font-size:12px}.checks label{display:flex;gap:8px;align-items:center;color:var(--text);margin:11px 0}.checks input{display:inline-block;width:16px;height:16px;accent-color:var(--accent);margin:0}.preview-actions{margin:20px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.audit-entry{border-bottom:1px solid var(--line);font-size:12px;padding:10px 0}.audit-entry time{display:block;font-size:10px;color:var(--muted)}code{display:block;font-size:11px;background:var(--input);padding:10px;border-radius:8px;overflow-wrap:anywhere}footer{text-align:center;padding:25px 0 5px;font-size:10px;color:var(--muted);letter-spacing:1px}dialog{border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--text);width:min(94vw,490px);max-height:92vh;padding:22px;overflow:auto}dialog::backdrop{background:rgba(12,28,23,.5)}.modal-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.icon-button{background:var(--soft);color:var(--muted);font-size:23px;padding:4px 12px;min-height:38px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.checkbox-label{display:flex;align-items:center;gap:8px}.checkbox-label input{width:16px;display:inline;margin:0}.detail-note{font-size:12px;background:var(--input);border-radius:10px;padding:12px}.mini-buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.mini-buttons button{font-size:11px;min-height:36px}.preview-table{font-size:11px;border-top:1px solid var(--line);padding:8px 0;overflow-wrap:anywhere}#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--text);color:var(--card);padding:12px 18px;border-radius:12px;font-size:13px;max-width:92vw;z-index:20}[hidden]{display:none!important}@media(max-width:900px){.layout{grid-template-columns:1fr;max-width:620px;padding:20px;gap:0}.brand{display:none}.app{min-height:calc(100vh - 40px)}}@media(max-width:520px){.layout{padding:0}.app{border-radius:0;border:0;padding:22px 18px 12px;min-height:100vh}.total{font-size:43px}.hero{padding:19px}.form-grid{grid-template-columns:1fr}.section-heading h3{font-size:16px}.tx-meta{font-size:9px}.transaction{gap:9px}}@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101b17;--card:#17251f;--text:#e6efe9;--muted:#9dac9f;--line:#304139;--accent:#26866d;--soft:#233d31;--warn:#e9c37d;--warn-bg:#40351f;--red:#ee8d84;--green:#79cbaa;--input:#1d2e25}.notice.danger,.danger-button{background:#422b27}.hero{background:#15392d}.brand h1{font-weight:600}.mark{color:#fff}.primary{color:#fff}}
+
+.transaction{transition:transform .18s ease;touch-action:pan-y}
+.head-actions{display:flex;gap:9px;align-items:center}
+.batch-bar{display:flex;align-items:center;gap:9px;margin:0 0 12px;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:12px}
+.batch-bar span{flex:1;font-weight:600}
+.batch-bar button{min-height:36px;padding:6px 12px;font-size:12px}
+.batch-check{width:24px;height:24px;flex-shrink:0;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;font-size:14px;color:#fff;background:var(--card)}
+.transaction.selected{background:var(--soft)}
+.transaction.selected .batch-check{background:var(--accent);border-color:var(--accent)}
+
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="brand"><div class="wordmark"><span class="mark">行</span><span>行账<small>LOCAL, ALWAYS.</small></span></div><h1>把旅途留下，<br>把数据留在本机。</h1><p>付款事实、消费类别和行程归属，<br>各自清楚，也随时可以纠正。</p><div class="brand-note"><span class="dot"></span>零网络权限 · 无云端 · 无广告</div><div class="capability"><b>第一版的能力边界</b><p>Android 授权后读取可访问的付款页面文字。不含截图 OCR，不保证受保护页面或无文字页面可识别。</p></div></aside>
+<main class="app">
+<header><div><span class="eyebrow">YOUR OFFLINE LEDGER</span><h2>行账</h2></div><span class="privacy">仅在本机</span></header>
+<div id="mode-banner" class="notice"></div>
+<div id="fatal" class="notice danger" hidden></div>
+<nav class="tabs" aria-label="主导航"><button type="button" data-tab="ledger" class="active">账本</button><button type="button" data-tab="trips">行程</button><button type="button" data-tab="recognize">识别</button><button type="button" data-tab="settings">设置</button></nav>
+<section id="panel-ledger" class="panel">
+<div class="hero"><div class="hero-head"><span id="scope-name">全部账本</span><select id="scope" aria-label="统计范围"></select></div><p>已入账净消费 <small id="currency-label">CNY</small></p><div class="total" id="net-total">¥0.00</div><div class="hero-foot"><span>支出 <b id="expense-total">¥0.00</b></span><span>退款 <b id="refund-total">¥0.00</b></span></div><div id="other-currencies" class="subtle"></div></div>
+<div class="summary"><div><span>待复核</span><b id="review-count">0 笔</b></div><div><span>当前行程</span><b id="active-trip">日常消费</b></div></div>
+<div class="section-heading"><h3>消费记录</h3><div class="head-actions"><button type="button" class="secondary" id="batch-toggle">批量选择</button><button type="button" class="primary" id="add-transaction">＋ 记一笔</button></div></div>
+<div class="filters"><input id="search" type="search" placeholder="搜索商家或类别" aria-label="搜索交易"><select id="status-filter" aria-label="复核状态"><option value="all">全部记录</option><option value="REVIEW">待复核</option><option value="POSTED">已入账</option></select></div>
+<div id="batch-bar" class="batch-bar" hidden><span id="batch-count">已选 0 笔</span><button type="button" class="secondary" id="batch-all">全选</button><button type="button" class="secondary" id="batch-cancel">退出</button><button type="button" class="danger-button" id="batch-delete" disabled>删除所选</button></div>
+<div id="transactions" class="list"></div>
+<div class="legend">已入账与待复核分开统计。资金往来不计入净消费；不同币种不自动折算。</div>
+</section>
+<section id="panel-trips" class="panel" hidden>
+<div class="section-heading"><div><h3>每段旅途，各有归属</h3><p class="subtle">没有进行中行程，也能持续记日常消费。</p></div><button type="button" class="primary" id="add-trip">＋ 新建</button></div>
+<div class="notice">自动按付款时间匹配 [开始, 结束)；单笔手动指定优先，包括提前买的票。新区间不能与已有行程重叠。</div><div id="trips" class="list"></div>
+</section>
+<section id="panel-recognize" class="panel" hidden>
+<div class="section-heading"><h3>付款页面文字识别</h3><span class="tag">离线规则引擎</span></div><p class="subtle">Android 可自动读取已授权应用的可访问文字；这里也能粘贴单笔付款凭证文字进行识别。没有实际截图 OCR。</p>
+<label>来源<select id="receipt-source"><option value="手动粘贴">手动粘贴</option><option value="示例来源">虚构演示来源</option></select></label>
+<label>页面文字<textarea id="receipt-text" rows="9" placeholder="付款成功&#10;商家名称：示例米粉店&#10;实付金额：24.00元&#10;付款时间：2026-12-13 12:30:00&#10;交易单号：DEMO202612130001"></textarea></label>
+<div class="button-row"><button type="button" id="receipt-example" class="secondary">填入虚构示例</button><button type="button" id="parse-receipt" class="primary">识别并处理</button><button type="button" id="scan-list" class="secondary">扫描当前支付宝账单列表</button></div><div id="receipt-result" class="notice" hidden></div>
+<div class="notice">没有明确成功状态不入账；缺少商家或付款时间、退款未关联、疑似重复等情况进入待复核。原页面全文不会保存。</div>
+</section>
+<section id="panel-settings" class="panel" hidden>
+<div class="section-heading"><h3>透明地监测，安全地保存</h3></div>
+<div class="setting-card"><h4>Android 页面监测</h4><p id="monitor-state" class="subtle"></p><div class="checks"><label><input type="checkbox" name="allowed" value="com.tencent.mm">微信的可读付款页面</label><label><input type="checkbox" name="allowed" value="com.eg.android.AlipayGphone">支付宝的可读付款页面</label><label><input type="checkbox" name="allowed" value="com.unionpay">云闪付的可读付款页面</label></div><p class="subtle">只处理你主动勾选的应用；不能读取的页面需要手动补记。不会自动付款或操作其他应用。</p><div class="button-row"><button type="button" id="open-accessibility" class="secondary">打开系统授权</button><button type="button" id="enable-monitor" class="primary">开始监测</button><button type="button" id="stop-monitor" class="secondary">停止</button></div></div>
+<div class="setting-card"><h4>后台保活</h4><p class="subtle">系统重连、系统杀进程或手机重启后，监测是否需要手动重新开启。默认关闭，避免“偷偷恢复”。</p><label class="checkbox-label"><input type="checkbox" id="auto-resume">服务重连/重启后自动恢复监测</label><div class="button-row"><button type="button" id="battery-exempt" class="secondary">加入电池优化白名单</button><button type="button" id="app-settings" class="secondary">打开系统应用设置</button></div><p class="subtle">荣耀 MagicOS：设置 → 应用 → 应用启动管理 → 行账 → 手动管理，允许自启动／关联启动／后台活动；再从最近任务下拉锁定行账。任何应用都无法保证在厂商强制清理下 100% 存活。</p></div>
+<div class="setting-card"><h4>本机数据保护</h4><p>Android 使用 Keystore 密钥和 AES-GCM 加密私有账本，原子写入、并发版本校验；禁止网络请求与云备份，不保存整屏截图或页面原文。</p><p class="subtle">本版没有备份导出、应用生物识别锁或截图 OCR。卸载应用／丢失手机可能无法恢复账本。电脑预览只用页面内存，刷新就清空。</p></div>
+<div class="setting-card"><h4>本地验证与构建</h4><p>项目使用 Java 原生外壳＋内置网页界面，应用无第三方运行时依赖。需要本地 JDK 17、Android SDK 35、Gradle 8.9 和 Android Gradle Plugin 8.7.3 的缓存才能离线打包。</p><code>gradle --offline :app:assembleDebug</code><p class="subtle">当前仅交付源码与交互预览，未生成 APK、未在手机上验证。开启通知授权后，监测状态会通过常驻通知显示。</p></div>
+<div class="section-heading"><h3>最近修改记录</h3><button type="button" class="secondary" id="restore-deleted" hidden>恢复被删交易</button></div><div id="audit" class="list"></div>
+<div class="preview-actions"><button type="button" id="load-demo" class="secondary">载入虚构交互示例</button><span class="subtle">仅电脑预览可用，不覆盖已有记录。</span></div>
+</section>
+<footer>数据不外传 · 判断可纠正 · 归属可追溯</footer>
+</main></div>
+<dialog id="modal"><form id="modal-form"><div class="modal-heading"><h3 id="modal-title"></h3><button type="button" id="close-modal" class="icon-button" aria-label="关闭">×</button></div><div id="modal-body"></div><div id="modal-error" class="notice danger" hidden></div><div class="button-row"><button type="button" id="cancel-modal" class="secondary">取消</button><button type="submit" id="save-modal" class="primary">保存</button></div></form></dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<script>
+(function (root, factory) {
+  if (typeof module === "object" && module.exports) module.exports = factory();
+  else root.LedgerCore = factory();
+})(typeof globalThis !== "undefined" ? globalThis : this, function () {
+  "use strict";
+  const CATEGORIES = ["餐饮", "住宿", "交通", "门票", "购物", "娱乐", "医疗", "其他", "未分类"];
+  const KINDS = ["EXPENSE", "REFUND", "MOVEMENT"];
+  const CURRENCIES = ["CNY", "USD", "EUR", "HKD"];
+  const clone = value => JSON.parse(JSON.stringify(value));
+  function ensure(ok, message) { if (!ok) throw new Error(message); }
+  function id(prefix) { return prefix + "_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 12); }
+  function emptyState() { return { version: 1, revision: 0, trips: [], transactions: [], rules: [], audit: [], monitorEvents: [] }; }
+  function moneyToMinor(value) {
+    const text = String(value).trim();
+    ensure(/^(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{1,2})?$/.test(text), "金额必须为非负数字，最多两位小数");
+    const parts = text.replace(/,/g, "").split(".");
+    const amount = Number(parts[0]) * 100 + Number(((parts[1] || "") + "00").slice(0, 2));
+    ensure(Number.isSafeInteger(amount) && amount > 0, "金额必须大于零且不能超出安全范围");
+    return amount;
+  }
+  function validTime(value) { return Number.isSafeInteger(value) && value >= 0 && value <= 8640000000000000; }
+  function overlap(a, b) { return a.startAt < (b.endAt == null ? Infinity : b.endAt) && b.startAt < (a.endAt == null ? Infinity : a.endAt); }
+  function validateState(s) {
+    ensure(s && s.version === 1 && Number.isSafeInteger(s.revision) && s.revision >= 0, "账本格式或版本不支持，未自动重置数据");
+    ensure(Array.isArray(s.trips) && Array.isArray(s.transactions) && Array.isArray(s.rules) && Array.isArray(s.audit) && Array.isArray(s.monitorEvents), "账本结构损坏");
+    const tripIds = new Set(); const txIds = new Set();
+    s.trips.forEach(t => {
+      ensure(typeof t.id === "string" && !tripIds.has(t.id) && typeof t.name === "string" && t.name.trim(), "行程标识或名称无效"); tripIds.add(t.id);
+      ensure(validTime(t.startAt) && (t.endAt == null || (validTime(t.endAt) && t.endAt > t.startAt)), "行程时间无效");
+      ensure(["NORMAL", "CANCELLED"].includes(t.status), "行程状态无效");
+    });
+    for (let i = 0; i < s.trips.length; i++) for (let j = i + 1; j < s.trips.length; j++) ensure(!overlap(s.trips[i], s.trips[j]), "行程区间不能重叠");
+    s.transactions.forEach(t => {
+      ensure(typeof t.id === "string" && !txIds.has(t.id), "交易标识重复"); txIds.add(t.id);
+      ensure(Number.isSafeInteger(t.amountMinor) && t.amountMinor > 0 && CURRENCIES.includes(t.currency), "交易金额或币种无效");
+      ensure(typeof t.merchant === "string" && t.merchant.trim() && validTime(t.paidAt) && validTime(t.observedAt), "交易商家或时间无效");
+      ensure(CATEGORIES.includes(t.category) && KINDS.includes(t.kind) && ["POSTED", "REVIEW"].includes(t.status), "交易类别或状态无效");
+      ensure(["AUTO", "MANUAL"].includes(t.assignmentMode) && (t.tripId === null || tripIds.has(t.tripId)), "交易归属无效");
+      ensure(Array.isArray(t.flags) && Number.isInteger(t.observationCount) && t.observationCount > 0, "交易复核信息无效");
+    });
+    return s;
+  }
+  function audit(s, action, objectId, before, after) {
+    s.audit.push({ id: id("audit"), at: Date.now(), action, objectId, before: clone(before == null ? null : before), after: clone(after == null ? null : after) });
+  }
+  function classify(s, merchant, kind) {
+    if (kind !== "EXPENSE") return { category: "其他", reason: "退款或资金往来单独统计" };
+    const rule = s.rules.find(r => r.merchant === merchant);
+    if (rule) return { category: rule.category, reason: "用户商家规则" };
+    const groups = [
+      ["餐饮", /餐|饭|粉店|米粉|面馆|咖啡|茶饮|奶茶|烤肉|火锅|食堂/],
+      ["住宿", /酒店|宾馆|民宿|旅馆|客栈/],
+      ["交通", /铁路|火车|高铁|地铁|公交|航空|机场|出租|打车|停车|加油/],
+      ["门票", /景区|门票|博物馆|游乐园/],
+      ["医疗", /医院|药房|药店|诊所/],
+      ["娱乐", /影院|电影|剧院|演出|KTV/],
+      ["购物", /超市|便利店|商店|书店|服饰/]
+    ];
+    const hit = groups.find(g => g[1].test(merchant));
+    return hit ? { category: hit[0], reason: "内置商家关键词：可人工纠正" } : { category: "未分类", reason: "无可靠本地分类依据" };
+  }
+  // 从页面自带的“账单分类/商品说明”推断类别；只做可解释的映射，推断不出就返回 null。
+  function pageCategory(text) {
+    const label = text.match(/(?:账单分类|交易分类|消费类型|分类)\s*[:：]?\s*([^\n]{1,20})/);
+    const goods = text.match(/(?:商品说明|商品名称|商品)\s*[:：]?\s*([^\n]{1,80})/);
+    const labelValue = label ? label[1].trim() : "";
+    const source = labelValue + " " + (goods ? goods[1] : "");
+    if (!source.trim()) return null;
+    // 与列表页解析保持一致：书籍购买在商业服务下归入娱乐
+    if (labelValue === "商业服务" && /书籍购买|图书|书店|买书/.test(text)) return { category: "娱乐", reason: "页面分类：书籍购买" };
+    const labelMap = { "餐饮美食": "餐饮", "交通出行": "交通", "日用百货": "购物", "酒店旅游": "住宿", "商业服务": "其他" };
+    if (labelMap[labelValue]) return { category: labelMap[labelValue], reason: "页面分类：" + labelValue };
+    const groups = [
+      ["餐饮", /餐饮|美食|外卖|咖啡|奶茶|茶饮|火锅|烧烤|烤肉|卤|鹅|鸭|鸡|面|粉|粥|饺|包|饼|串|茶|甜品|冰淇淋|小吃|快餐|汉堡|披萨|寿司|麻辣烫|食堂|餐厅|饭店|酒楼|果汁|餐|饭/],
+      ["住宿", /住宿|酒店|民宿|旅馆|客栈/],
+      ["交通", /交通|出行|打车|地铁|公交|加油|停车|机票|火车|高铁/],
+      ["门票", /门票|景区|景点|乐园/],
+      ["购物", /购物|超市|便利店|商城|淘宝|京东|拼多多|服饰|百货/],
+      ["娱乐", /娱乐|电影|影院|演出|KTV|游戏/],
+      ["医疗", /医疗|健康|药房|药店|医院|诊所/]
+    ];
+    const hit = groups.find(g => g[1].test(source));
+    return hit ? { category: hit[0], reason: "页面分类：" + source.trim().slice(0, 24) } : null;
+  }
+  function autoTrip(s, paidAt) { const trip = s.trips.find(t => paidAt >= t.startAt && (t.endAt == null || paidAt < t.endAt)); return trip ? trip.id : null; }
+  function recomputeAssignments(s) { s.transactions.forEach(t => { if (t.assignmentMode === "AUTO") t.tripId = autoTrip(s, t.paidAt); }); }
+  function tripPhase(trip, now) { if (trip.status === "CANCELLED") return "已取消"; if (now < trip.startAt) return "未开始"; if (trip.endAt != null && now >= trip.endAt) return "已结束"; return "进行中"; }
+  function addTrip(s, input) {
+    const t = { id: id("trip"), name: String(input.name || "").trim().slice(0, 80), startAt: input.startAt, endAt: input.endAt == null ? null : input.endAt, status: "NORMAL", timezone: input.timezone || "设备本地时区", createdAt: Date.now() };
+    ensure(t.name && validTime(t.startAt) && (t.endAt == null || (validTime(t.endAt) && t.endAt > t.startAt)), "请填写名称及有效起止时间");
+    ensure(!s.trips.some(old => overlap(t, old)), "新区间与已有行程重叠，请先结束或调整已有行程");
+    s.trips.push(t); recomputeAssignments(s); audit(s, "新建行程", t.id, null, t); return t;
+  }
+  function changeTrip(s, tripId, patch) {
+    const t = s.trips.find(x => x.id === tripId); ensure(t, "行程不存在"); const before = clone(t);
+    const proposed = Object.assign({}, t, patch, { id: t.id });
+    ensure(proposed.name && proposed.name.trim() && validTime(proposed.startAt) && (proposed.endAt == null || (validTime(proposed.endAt) && proposed.endAt > proposed.startAt)), "行程时间无效");
+    ensure(!s.trips.some(old => old.id !== t.id && overlap(proposed, old)), "调整后的区间与其他行程重叠");
+    Object.assign(t, proposed); recomputeAssignments(s); audit(s, "调整行程", t.id, before, t); return t;
+  }
+  function endTrip(s, tripId, endAt, nextName) {
+    const t = s.trips.find(x => x.id === tripId); ensure(t && t.status === "NORMAL", "找不到可结束的行程");
+    changeTrip(s, tripId, { endAt });
+    return nextName && nextName.trim() ? addTrip(s, { name: nextName, startAt: endAt, timezone: t.timezone }) : null;
+  }
+  function cancelTrip(s, tripId, endAt, moveUnlockedToDaily) {
+    const t = s.trips.find(x => x.id === tripId); ensure(t, "行程不存在");
+    changeTrip(s, tripId, { status: "CANCELLED", endAt: t.endAt == null ? endAt : t.endAt });
+    if (moveUnlockedToDaily) s.transactions.filter(x => x.tripId === tripId && x.assignmentMode === "AUTO").forEach(x => assign(s, x.id, null));
+  }
+  function assign(s, txId, tripId) {
+    const t = s.transactions.find(x => x.id === txId); ensure(t, "交易不存在");
+    ensure(tripId === null || s.trips.some(x => x.id === tripId), "目标行程不存在");
+    const before = clone(t); t.tripId = tripId; t.assignmentMode = "MANUAL"; audit(s, "手动归属", txId, before, t); return t;
+  }
+  function restoreAuto(s, txId) {
+    const t = s.transactions.find(x => x.id === txId); ensure(t, "交易不存在"); const before = clone(t);
+    t.assignmentMode = "AUTO"; t.tripId = autoTrip(s, t.paidAt); audit(s, "恢复自动归属", txId, before, t); return t;
+  }
+  function addTransaction(s, input, manual) {
+    const amountMinor = input.amountMinor != null ? input.amountMinor : moneyToMinor(input.amount);
+    ensure(Number.isSafeInteger(amountMinor) && amountMinor > 0, "金额无效");
+    const merchant = String(input.merchant || "").trim().slice(0, 120); ensure(merchant, "请填写商家或收款方");
+    const currency = input.currency || "CNY", kind = input.kind || "EXPENSE"; ensure(CURRENCIES.includes(currency) && KINDS.includes(kind), "不支持的币种或交易性质");
+    ensure(validTime(input.paidAt) && validTime(input.observedAt == null ? Date.now() : input.observedAt), "交易时间无效");
+    const c = classify(s, merchant, kind);
+    const t = {
+      id: id("tx"), amountMinor, currency, merchant, paidAt: input.paidAt, observedAt: input.observedAt == null ? Date.now() : input.observedAt,
+      category: input.category || (input.categoryHint && CATEGORIES.includes(input.categoryHint) ? input.categoryHint : c.category), categoryManual: !!input.category, categoryReason: input.category ? "本笔人工指定" : (input.categoryHint && CATEGORIES.includes(input.categoryHint) ? (input.categoryHintReason || "页面分类") : c.reason),
+      assignmentMode: "AUTO", tripId: autoTrip(s, input.paidAt), kind, status: manual ? "POSTED" : (input.status || "REVIEW"),
+      source: input.source || "手动", strongKey: input.strongKey || null, flags: input.flags ? input.flags.slice() : [], timeApprox: !!input.timeApprox,
+      confidence: input.confidence == null ? (manual ? 1 : 0) : input.confidence, observationCount: 1, lastObservedAt: input.observedAt || Date.now(),
+      refundOf: input.refundOf || null, confirmedByUser: !!manual, dateManual: !!manual
+    };
+    ensure(CATEGORIES.includes(t.category), "类别无效");
+    if (input.assignmentMode === "MANUAL") {
+      ensure(input.tripId === null || s.trips.some(x => x.id === input.tripId), "目标行程不存在"); t.assignmentMode = "MANUAL"; t.tripId = input.tripId;
+    }
+    if (t.refundOf) {
+      const original = s.transactions.find(x => x.id === t.refundOf); ensure(original && original.kind === "EXPENSE" && kind === "REFUND", "退款必须关联已有支出");
+      ensure(original.currency === currency, "退款币种必须与原支出一致");
+      const prior = s.transactions.filter(x => x.refundOf === original.id && x.status === "POSTED").reduce((sum, x) => sum + x.amountMinor, 0);
+      ensure(prior + t.amountMinor <= original.amountMinor, "累计退款不能超过原支出");
+      if (input.assignmentMode !== "MANUAL") { t.tripId = original.tripId; t.assignmentMode = "MANUAL"; }
+    }
+    s.transactions.push(t); audit(s, manual ? "手动记账" : "自动识别候选", t.id, null, t); return t;
+  }
+  function editTransaction(s, txId, patch) {
+    const t = s.transactions.find(x => x.id === txId); ensure(t, "交易不存在"); const before = clone(t);
+    if (patch.merchant != null) { ensure(String(patch.merchant).trim(), "商家不能为空"); t.merchant = String(patch.merchant).trim().slice(0, 120); }
+    if (patch.amount != null) t.amountMinor = moneyToMinor(patch.amount);
+    if (patch.paidAt != null) { ensure(validTime(patch.paidAt), "付款时间无效"); t.paidAt = patch.paidAt; t.timeApprox = false; t.dateManual = true; if (t.assignmentMode === "AUTO") t.tripId = autoTrip(s, t.paidAt); }
+    if (patch.category != null) { ensure(CATEGORIES.includes(patch.category), "类别无效"); t.category = patch.category; t.categoryManual = true; t.categoryReason = "本笔人工指定"; }
+    if (patch.confirm) { t.status = "POSTED"; t.confirmedByUser = true; t.flags = []; }
+    if (patch.rule) {
+      const existing = s.rules.find(x => x.merchant === t.merchant); const rule = { merchant: t.merchant, category: t.category };
+      if (existing) Object.assign(existing, rule); else s.rules.push(rule);
+    }
+    s.transactions.filter(x => x.kind === "EXPENSE").forEach(original => {
+      const refunds = s.transactions.filter(x => x.refundOf === original.id && x.status === "POSTED").reduce((sum, x) => sum + x.amountMinor, 0);
+      ensure(refunds <= original.amountMinor, "修改会导致累计退款超过原支出");
+    });
+    audit(s, patch.confirm ? "确认交易" : "修改交易", txId, before, t); return t;
+  }
+  function discard(s, txId) {
+    const t = s.transactions.find(x => x.id === txId); ensure(t && t.status === "REVIEW", "仅可排除待复核候选");
+    ensure(!s.transactions.some(x => x.refundOf === txId), "存在关联退款，不能排除此记录");
+    s.transactions = s.transactions.filter(x => x.id !== txId); audit(s, "排除识别候选", txId, t, null);
+  }
+  // 手动删除任意一笔（演示期纠错用）：原支出若已有退款关联则拒绝，避免账目悬空。
+  function removeTransaction(s, txId) {
+    const t = s.transactions.find(x => x.id === txId); ensure(t, "交易不存在");
+    ensure(!s.transactions.some(x => x.refundOf === txId), "这笔支出已有退款关联，请先删除或改挂对应退款");
+    s.transactions = s.transactions.filter(x => x.id !== txId); audit(s, "删除交易", txId, t, null);
+    return t;
+  }
+  // 批量删除：逐笔沿用单笔删除的退款关联保护并写审计；原支出与它的退款都选中时允许一起删。
+  function removeTransactions(s, ids) {
+    const wanted = new Set(Array.isArray(ids) ? ids : []);
+    ensure(wanted.size > 0, "请先选择要删除的记录");
+    const targets = s.transactions.filter(x => wanted.has(x.id));
+    ensure(targets.length === wanted.size, "部分记录不存在，请刷新后重试");
+    ensure(!targets.some(t => s.transactions.some(x => x.refundOf === t.id && !wanted.has(x.id))), "所选支出已有退款关联，请连同退款一起选中或先处理退款");
+    targets.forEach(t => audit(s, "删除交易", t.id, t, null));
+    s.transactions = s.transactions.filter(x => !wanted.has(x.id));
+    return targets.length;
+  }
+  // 从「删除交易」审计快照恢复被删交易（同一 id 已存在或已恢复过则跳过）。
+  function restoreDeletedTransactions(s) {
+    const restored = [];
+    for (const entry of s.audit.slice()) {
+      if (entry.action !== "删除交易" || !entry.before || !entry.objectId) continue;
+      if (s.transactions.some(t => t.id === entry.objectId)) continue;
+      s.transactions.push(clone(entry.before));
+      restored.push(entry.objectId);
+    }
+    restored.forEach(id => audit(s, "恢复被删交易", id, null, s.transactions.find(t => t.id === id)));
+    if (restored.length) validateState(s);
+    return restored.length;
+  }
+  // 删除行程：不删除账目，受影响消费转为人工锁定的日常，人工归属永不被静默丢弃。
+  function removeTrip(s, tripId) {
+    const t = s.trips.find(x => x.id === tripId); ensure(t, "行程不存在");
+    const affected = s.transactions.filter(x => x.tripId === tripId);
+    affected.forEach(x => { const before = clone(x); x.tripId = null; x.assignmentMode = "MANUAL"; audit(s, "删除行程后转日常", x.id, before, x); });
+    s.trips = s.trips.filter(x => x.id !== tripId);
+    audit(s, "删除行程", tripId, t, null);
+    return affected.length;
+  }
+  // 支付宝/微信部分机型输出繁体标签（賬單分類、商品說明、查看往來記錄），按字符 1:1 归一化后再匹配；
+  // 只做字形替换，不改变长度与位置，商家名称会随之显示为简体（不改变含义）。
+  const TRADITIONAL = { "賬": "账", "單": "单", "說": "说", "時": "时", "間": "间", "聯": "联", "繫": "系", "錄": "录", "來": "来", "標": "标", "籤": "签", "獎": "奖", "勵": "励", "餘": "余", "額": "额", "寶": "宝", "幣": "币", "筆": "笔", "種": "种", "開": "开", "關": "关", "選": "选", "擇": "择", "頁": "页", "詳": "详", "訂": "订", "問": "问", "對": "对", "於": "于", "為": "为", "閣": "阁", "統": "统", "計": "计", "趨": "趋", "勢": "势", "領": "领", "積": "积", "錢": "钱", "碼": "码", "掃": "扫", "給": "给", "轉": "转", "戶": "户", "稱": "称", "營": "营", "業": "业", "務": "务", "飲": "饮", "館": "馆", "東": "东" };
+  function toSimplified(value) { return value.replace(/[\u4e00-\u9fff]/g, ch => TRADITIONAL[ch] || ch); }
+  function parseReceipt(text, observedAt, source) {
+    ensure(validTime(observedAt), "识别时间无效");
+    const clean = toSimplified(String(text || "").replace(/\r/g, "")).slice(0, 12000);
+    if (/支付密码|输入密码|验证码|付款码|收款码/.test(clean)) return { ok: false, reason: "敏感页面已跳过，不保存原文" };
+    if (/待付款|未支付|支付失败|付款失败|交易关闭|支付中|付款中/.test(clean)) return { ok: false, reason: "尚未确认付款成功，不入账" };
+    // 账单列表页不是单笔凭证：多行「…，金额元，…」（a11y 列表行）或「…， 金额」（OCR 行尾金额）≥2 条时拒绝
+    const listLikeRows = clean.split("\n").filter(l => /[，,]\s*[-−+]?\s*¥?\s*[\d,]+(?:\.\d{1,2})?\s*元?(?:\s*$|[，,])/.test(l)).length;
+    if (listLikeRows >= 2) return { ok: false, reason: "这是账单列表页，不是单笔凭证，请用悬浮球扫描账单列表" };
+    const refund = /退款成功|已退款|退回成功/.test(clean);
+    if (!refund && !/支付成功|付款成功|交易成功|支付完成|已支付|自动扣款成功|扣款成功/.test(clean)) return { ok: false, reason: "没有明确的成功付款证据，请打开单笔详情" };
+    const amountRegex = /(?:实付(?:金额)?|实际支付|支付金额|付款金额|退款金额|退回金额)\s*[:：]?\s*(?:CNY|USD|EUR|HKD|¥|￥|\$|€)?\s*([\d,]+(?:\.\d+)?)/g;
+    const amounts = [...clean.matchAll(amountRegex)];
+    let amountText; let amountContext = "";
+    const successCount = (clean.match(/支付成功|付款成功|交易成功|退款成功/g) || []).length;
+    const strongAmounts = amounts.filter(x => /^(实付|实际支付)/.test(x[0]));
+    if (successCount > 1 && strongAmounts.length > 1) return { ok: false, reason: "页面存在多笔付款，请打开单笔付款详情" };
+    if (strongAmounts.length === 1) {
+      amountText = strongAmounts[0][1]; amountContext = clean.slice(strongAmounts[0].index).split("\n")[0] + " " + strongAmounts[0][0];
+    } else if (amounts.length === 1) { amountText = amounts[0][1]; amountContext = clean.slice(amounts[0].index).split("\n")[0] + " " + amounts[0][0]; }
+    else if (amounts.length > 1) {
+      const distinct = new Set(amounts.map(x => x[1]));
+      if (distinct.size > 1 || successCount > 1) return { ok: false, reason: "页面存在多笔或多个金额，请打开单笔付款详情" };
+      amountText = amounts[0][1]; amountContext = clean.slice(amounts[0].index).split("\n")[0] + " " + amounts[0][0];
+    } else {
+      const symbols = [...clean.matchAll(/[¥￥$€]\s*([\d,]+(?:\.\d+)?)/g)];
+      if (symbols.length === 1) { amountText = symbols[0][1]; amountContext = clean.slice(symbols[0].index).split("\n")[0]; }
+      else {
+        const standalone = [...clean.matchAll(/(?:^|\n)\s*[-−]?\s*([\d,]+\.\d{2})\s*(?=\n|$)/g)];
+        if (standalone.length !== 1) return { ok: false, reason: "无法唯一确定实付金额" };
+        amountText = standalone[0][1]; amountContext = clean.slice(standalone[0].index).split("\n")[0];
+      }
+    }
+    let amountMinor; try { amountMinor = moneyToMinor(amountText); } catch (e) { return { ok: false, reason: e.message }; }
+    const explicitCurrency = clean.match(/(?:交易币种|付款币种|币种)\s*[:：]?\s*([^\n]+)/);
+    const currencyContext = amountContext + " " + (explicitCurrency ? explicitCurrency[1] : "");
+    if (/JPY|日元|韩元|KRW|英镑|GBP/.test(clean)) return { ok: false, reason: "本版暂不支持此币种，请手动补记，不会直接折算成人民币" };
+    const currency = /HKD|港币|港元|HK\$/.test(currencyContext) ? "HKD" : /USD|美元|\$/.test(currencyContext) ? "USD" : /EUR|欧元|€/.test(currencyContext) ? "EUR" : "CNY";
+    const merchantMatch = clean.match(/(?:商户全称|商家名称|商户名称|收款商户|商品说明|商品名称|商户|商家|收款方|收款人)\s*[:：]?\s*([^\n]{1,120})/);
+    let merchant = merchantMatch ? merchantMatch[1].trim() : "未知收款方";
+    if (/^(小程序|单号|全称|名称|说明|时间|金额|查看往来记录|发起群收款|申请电子凭证|申请电子回单|联系商家|AA收款|对此订单有疑问|在此商户的交易)/.test(merchant)) merchant = "未知收款方";
+    // 长 ID / 纯金额（如 -9.90）不是商家名，回退未知收款方
+    const idLike = /^[A-Za-z0-9_\-]{12,}$/.test(merchant) || (merchant.replace(/\D/g, "").length / merchant.length > 0.5);
+    const amountLike = /^[+-]?\s*¥?\s*[\d,]+(?:\.\d{1,2})?$/.test(merchant);
+    if (idLike || amountLike) merchant = "未知收款方";
+    const timeMatch = clean.match(/(20\d{2})[-/年](\d{1,2})[-/月](\d{1,2})日?\s+(\d{1,2})[:时](\d{1,2})(?:[:分](\d{1,2}))?/);
+    let paidAt = observedAt; let timeApprox = true; const flags = [];
+    if (timeMatch) {
+      const y = +timeMatch[1], m = +timeMatch[2], d = +timeMatch[3], h = +timeMatch[4], n = +timeMatch[5], sec = +(timeMatch[6] || 0);
+      const date = new Date(y, m - 1, d, h, n, sec);
+      if (date.getFullYear() !== y || date.getMonth() !== m - 1 || date.getDate() !== d || date.getHours() !== h || date.getMinutes() !== n || date.getSeconds() !== sec) return { ok: false, reason: "付款日期无效，需要人工校正" };
+      paidAt = date.getTime(); timeApprox = false;
+    } else flags.push("无付款时间：暂用识别时间");
+    if (!merchantMatch || merchant === "未知收款方") flags.push("商家未知");
+    if (paidAt > observedAt + 300000) flags.push("付款时间晚于识别时间，请检查设备时钟");
+    if (refund) flags.push("退款需人工关联原支出");
+    const movement = /转账|充值|还款|押金|预授权/.test(clean);
+    if (movement) flags.push("资金往来，不计普通消费");
+    const tokenMatch = refund ? clean.match(/(?:退款单号|退款交易号)\s*[:：]?\s*([A-Za-z0-9_-]{6,100})/) : clean.match(/(?:交易单号|交易号|支付单号|订单号)\s*[:：]?\s*([A-Za-z0-9_-]{6,100})/);
+    if (tokenMatch && /^订单号/.test(tokenMatch[0])) flags.push("仅有订单号，不能作为可靠支付去重标识");
+    const transactionToken = tokenMatch && !/^订单号/.test(tokenMatch[0]) ? tokenMatch[1] : null;
+    const hint = pageCategory(clean);
+    return { ok: true, receipt: { merchant, amountMinor, currency, paidAt, observedAt, timeApprox, flags, kind: refund ? "REFUND" : movement ? "MOVEMENT" : "EXPENSE", status: flags.length ? "REVIEW" : "POSTED", confidence: flags.length ? 0.6 : 0.95, source: source || "页面文字", transactionToken, categoryHint: hint ? hint.category : null, categoryHintReason: hint ? hint.reason : null } };
+  }
+  function ingest(s, receipt, fingerprint) {
+    const input = Object.assign({}, receipt); delete input.transactionToken;
+    input.strongKey = receipt.transactionToken ? fingerprint(receipt.source + "|" + receipt.kind + "|" + receipt.transactionToken) : null;
+    const existing = input.strongKey && s.transactions.find(t => t.strongKey === input.strongKey);
+    if (existing) {
+      existing.observationCount++; existing.lastObservedAt = receipt.observedAt;
+      if (existing.amountMinor !== input.amountMinor || existing.currency !== input.currency) {
+        existing.status = "REVIEW"; if (!existing.flags.includes("同交易标识的金额冲突")) existing.flags.push("同交易标识的金额冲突");
+        audit(s, "识别金额冲突", existing.id, null, { amountMinor: input.amountMinor, currency: input.currency });
+        return { kind: "CONFLICT", transaction: existing };
+      }
+      if (existing.timeApprox && !input.timeApprox && !existing.dateManual) {
+        existing.paidAt = input.paidAt; existing.timeApprox = false;
+        if (existing.assignmentMode === "AUTO") existing.tripId = autoTrip(s, existing.paidAt);
+      }
+      return { kind: "DUPLICATE", transaction: existing };
+    }
+    const near = s.transactions.find(t => t.merchant === input.merchant && t.amountMinor === input.amountMinor && t.currency === input.currency && t.kind === input.kind && Math.abs(t.paidAt - input.paidAt) <= 60000 && (!t.strongKey || !input.strongKey));
+    // 无支付标识时的自动去重：同一笔（商家/金额/币种/性质一致，付款时间相差 ≤2 秒）只保留一条；
+    // 两条都有不同的可靠标识时不合并，避免把真实的另一笔吞掉。
+    const timeless = x => (x.flags || []).includes("无付款时间");
+    const bothTimeless = t => timeless(t) && timeless(input) && t.source === input.source;
+    const soft = s.transactions.find(t =>
+      t.kind === input.kind && t.amountMinor === input.amountMinor && t.currency === input.currency &&
+      !(t.strongKey && input.strongKey && t.strongKey !== input.strongKey) &&
+      (bothTimeless(t) || (Math.abs(t.paidAt - input.paidAt) <= 2000 &&
+        (t.merchant === input.merchant || t.merchant === "未知收款方" || input.merchant === "未知收款方"))));
+    if (soft) {
+      soft.observationCount++; soft.lastObservedAt = receipt.observedAt;
+      if (soft.merchant === "未知收款方" && input.merchant !== "未知收款方") {
+        soft.merchant = input.merchant;
+        if (!soft.categoryManual && input.categoryHint && CATEGORIES.includes(input.categoryHint)) { soft.category = input.categoryHint; soft.categoryReason = input.categoryHintReason || "页面分类"; }
+        soft.flags = soft.flags.filter(f => f !== "商家未知" && f !== "标题疑似ID，未作为商家");
+        if (!soft.flags.length) soft.status = "POSTED";
+      }
+      return { kind: "DUPLICATE", transaction: soft };
+    }
+    if (near) { input.flags = (input.flags || []).concat("疑似重复：请确认是否为另一笔"); input.status = "REVIEW"; }
+    const transaction = addTransaction(s, input, false); return { kind: transaction.status === "REVIEW" ? "REVIEW" : "ADDED", transaction };
+  }
+  function totals(s, filter) {
+    const buckets = {};
+    s.transactions.filter(filter || (() => true)).forEach(t => {
+      const b = buckets[t.currency] || (buckets[t.currency] = { expense: 0, refund: 0, movement: 0, review: 0, net: 0, categories: {} });
+      if (t.status !== "POSTED") { b.review += t.amountMinor; return; }
+      if (t.kind === "REFUND") b.refund += t.amountMinor;
+      else if (t.kind === "MOVEMENT") b.movement += t.amountMinor;
+      else { b.expense += t.amountMinor; b.categories[t.category] = (b.categories[t.category] || 0) + t.amountMinor; }
+      b.net = b.expense - b.refund;
+    });
+    return buckets;
+  }
+  function preview(s, operation) {
+    const next = clone(s); operation(next); validateState(next);
+    const changed = s.transactions.filter(t => { const other = next.transactions.find(x => x.id === t.id); return other && t.tripId !== other.tripId; });
+    return { next, affectedCount: changed.length, affectedByCurrency: totals(s, t => changed.some(x => x.id === t.id)), affected: changed.map(t => ({ id: t.id, merchant: t.merchant, oldTrip: t.tripId, newTrip: next.transactions.find(x => x.id === t.id).tripId })) };
+  }
+  // ===================== 账单列表页解析（支付宝/微信） =====================
+  // 规则编号对应交付说明中的 R1–R30；仅新增函数，不改动 parseReceipt/ingest 既有行为。
+  const LIST_AMOUNT = /^([+-])?\s*¥?\s*(\d{1,3}(?:,\d{3})*(?:\.\d{1,2})?)$/;
+  const LIST_INLINE_AMOUNT = /^(.+?)\s+([+-])?\s*¥?\s*(\d{1,3}(?:,\d{3})*\.\d{1,2})\s*元?$/; // OCR 单块模式：标题与金额同一行
+  const LIST_TIME = /^(昨天|今天|\d{1,2}-\d{1,2}|\d{1,2}月\d{1,2}日|\d{4}-\d{2}-\d{2})\s+(\d{1,2}):(\d{2})$/;
+  const LIST_CATEGORY = /^(餐饮美食|交通出行|投资理财|商业服务|日用百货|酒店旅游|生活服务|转账|退款|收入)$/;
+  const LIST_STATUS = /^(交易关闭|已全额退款|已退款(?:\(¥?[\d.]+\))?|退款|已完成|已发货|待收货)$/;
+  const LIST_NOISE = /^(筛选交易|查找交易|收支统计|全部|订单|筛选|本月|为您推荐|更多|搜索|查看)$/;
+  const LIST_HEADER = /^(\d{4}年\d{1,2}月|支出\s|收入\s)/;
+  const LIST_CATEGORY_MAP = { "餐饮美食": "餐饮", "交通出行": "交通", "日用百货": "购物", "酒店旅游": "住宿", "商业服务": "其他", "生活服务": "其他" };
+  const REFUND_WINDOW = 7 * 86400000;   // R25：退款配对窗口 1 周
+  const CLOCK_TOLERANCE = 5 * 60000;    // R29：允许分钟级时钟误差（退款可略早于付款）
+
+  function sameMerchant(a, b) { // R26/R28：商品名规范化后相等或包含
+    const norm = s => String(s || "").replace(/退款|平台商户|[-—·()（）\s]/g, "");
+    const x = norm(a), y = norm(b);
+    return !!x && !!y && (x === y || x.includes(y) || y.includes(x));
+  }
+  function cleanListTitle(raw) { // R11
+    let t = String(raw || "").trim();
+    t = t.replace(/^\S{1,2}\s{2,}/, ""); // OCR 图标列的 1–2 字形噪声 + 多空格
+    t = t.replace(/[-—][^-—]*订单[-—]?\s*\d{6,}.*$/, ""); // 「商家-美团订单-<长订单号>」保留商家名
+    t = t.replace(/[-—]\d{10,}.*$/, "");
+    t = t.replace(/^(?:扫二维码付款|扫收钱码付款)[-\s]*给/, "");
+    t = t.replace(/^转账[-\s]*(?:转给|来自)/, "");
+    t = t.replace(/^美团平台商户[-\s]*退款/, "美团");
+    t = t.replace(/^退款[-\s]*/, "");
+    return t.trim();
+  }
+  function listKind(title, sign, status, categoryLine) { // R8/R20
+    if (sign === "-") return "EXPENSE";
+    if (/退款/.test(title) || categoryLine === "退款" || /已退款|已全额退款/.test(status)) return "REFUND";
+    if (/充值|提现|转入|转出|收益|发放/.test(title)) return "MOVEMENT";
+    return null;
+  }
+  function listPaidAt(line, observedAt) { // R10/R30
+    const m = String(line).match(LIST_TIME);
+    if (!m) return null;
+    const now = new Date(observedAt);
+    const base = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    const hh = +m[2], mi = +m[3];
+    let day = base;
+    if (m[1] === "昨天") day = base - 86400000;
+    else if (m[1] !== "今天") {
+      let y = now.getFullYear(), mo, d;
+      if (/^\d{1,2}-\d{1,2}$/.test(m[1])) [mo, d] = m[1].split("-").map(Number);
+      else if (/月/.test(m[1])) { const p = m[1].match(/(\d{1,2})月(\d{1,2})日/); mo = +p[1]; d = +p[2]; }
+      else { const p = m[1].split("-").map(Number); y = p[0]; mo = p[1]; d = p[2]; }
+      if (mo > now.getMonth() + 1) y -= 1;
+      day = new Date(y, mo - 1, d).getTime();
+    }
+    return day + hh * 3600000 + mi * 60000;
+  }
+  function inferListCategory(title, kind, categoryLine, platform) { // R9/R22
+    if (kind !== "EXPENSE") return "其他";
+    if (platform === "alipay" && categoryLine) {
+      if (categoryLine === "商业服务" && /书籍购买|图书|书店|买书/.test(title)) return "娱乐";
+      const mapped = LIST_CATEGORY_MAP[categoryLine];
+      if (mapped) return mapped;
+    }
+    const hit = classify({ rules: [] }, title, kind);
+    return hit.category === "未分类" ? null : hit.category;
+  }
+  function parseListRows(text, observedAt, source) { // R2/R4/R5
+    const platform = String(source || "").includes("Alipay") ? "alipay" : "wechat";
+    const lines = toSimplified(String(text || "").replace(/\r/g, ""))
+      .split("\n").map(s => s.trim()).filter(Boolean);
+    const rows = []; let pendingTitle = null, current = null;
+    for (const line of lines) {
+      const amt = line.match(LIST_AMOUNT);
+      // 无符号数字只有在“已有标题、尚未开行”时才当金额；否则是金额行后的划线原价
+      if (amt && (amt[1] || pendingTitle)) { rows.push({ title: pendingTitle, sign: amt[1] || "+", amountText: amt[2], tail: [] }); pendingTitle = null; current = rows[rows.length - 1]; continue; }
+      const inline = LIST_INLINE_AMOUNT.exec(line);
+      if (inline) { rows.push({ title: inline[1], sign: inline[2] || "+", amountText: inline[3], tail: [] }); pendingTitle = null; current = rows[rows.length - 1]; continue; }
+      if (current && (LIST_TIME.test(line) || LIST_CATEGORY.test(line) || LIST_STATUS.test(line) || /^[\d.,]+$/.test(line))) { current.tail.push(line); continue; }
+      if (LIST_NOISE.test(line) || LIST_HEADER.test(line)) continue;
+      pendingTitle = line; current = null;
+    }
+    const receipts = rows.map((row, i) => rowToReceipt(row, i, observedAt, platform, source)).filter(Boolean);
+    settleClosed(receipts);   // R28：交易关闭按商品名与退款成对
+    pairRefunds(receipts);    // R25/R26/R29：1 周窗口、名称一致、允许分钟级提前
+    settleRefunds(receipts);  // R24：净额为 0 整对丢弃
+    return receipts;
+  }
+  function rowToReceipt(row, index, observedAt, platform, source) { // R6/R7/R12/R17/R18/R23/R27
+    const rawTitle = (row.title || "").trim();
+    const tail = row.tail || [];
+    const status = tail.find(l => LIST_STATUS.test(l)) || "";
+    const categoryLine = tail.find(l => LIST_CATEGORY.test(l)) || "";
+    if (/^(收入|投资理财|转账)$/.test(categoryLine)) return null; // R23
+    const timeLine = tail.find(l => LIST_TIME.test(l)) || "";
+    const title = cleanListTitle(rawTitle);
+    // OCR 会把支付宝的掩码「**洋」读成 ##洋 / *#*洋 / x**洋 等特符，或读成别的汉字；带掩码/特符的一律不当商家
+    const masked = /[*#×]/.test(title) || /^[xX]/.test(title);
+    const idLike = /^[A-Za-z0-9_\-]{12,}$/.test(title) || (title && title.replace(/\D/g, "").length / title.length > 0.5);
+    const merchant = !title || idLike || masked ? "未知收款方" : title;
+    let kind = listKind(title, row.sign, status, categoryLine);
+    if (!kind && /已退款|已全额退款/.test(status)) kind = "REFUND";
+    if (kind === "MOVEMENT") return null; // R23：资金搬运不计入
+    const amountMinor = Math.round(Number(row.amountText.replace(/,/g, "")) * 100);
+    if (!Number.isSafeInteger(amountMinor) || amountMinor <= 0) return null;
+    const paidAt = timeLine ? listPaidAt(timeLine, observedAt) : null;
+    if (!paidAt) return null; // 页面显示不全（时间行被遮挡/裁切）不录入
+    const flags = [];
+    if (!title) flags.push("商家未知");
+    if (masked) flags.push("商家被掩码");
+    if (idLike) flags.push("标题疑似ID，未作为商家");
+    if (!kind) flags.push("收支方向不明");
+    if (kind === "REFUND") flags.push("退款需人工关联原支出");
+    const category = inferListCategory(title || merchant, kind || "EXPENSE", categoryLine, platform);
+    const receipt = {
+      merchant, amountMinor, currency: "CNY", kind: kind || "EXPENSE",
+      paidAt, observedAt, timeApprox: true,
+      categoryHint: category, categoryHintReason: category ? "列表页分类/关键词" : null,
+      status: flags.length ? "REVIEW" : "POSTED", confidence: flags.length ? 0.6 : 0.9,
+      source, flags, statusText: status, closed: /交易关闭/.test(status),
+      needsDetail: platform === "wechat" && !categoryLine, // R27：微信无分类不批量入账
+      allowSoftMerge: true, rowIndex: index
+    };
+    if (receipt.needsDetail) receipt.flags.push("需打开订单详情导入");
+    return receipt;
+  }
+  function settleClosed(receipts) { // R28/R30
+    for (const c of receipts.filter(r => r.closed)) {
+      const refund = receipts.find(r => r.kind === "REFUND" && !r.__closedPair &&
+        sameMerchant(r.merchant, c.merchant) && Math.abs(r.paidAt - c.paidAt) <= REFUND_WINDOW);
+      if (refund) {
+        c.dropped = true; refund.dropped = true; refund.__closedPair = true;
+        receipts.filter(e => e.kind === "EXPENSE" && e !== c && !e.dropped &&
+          sameMerchant(e.merchant, c.merchant) && e.amountMinor === c.amountMinor &&
+          Math.abs(e.paidAt - c.paidAt) <= REFUND_WINDOW && /已全额退款/.test(e.statusText))
+          .forEach(e => { e.dropped = true; });
+      } else { c.dropped = true; c.flags.push("交易关闭缺对应退款，待核对"); }
+    }
+  }
+  function pairRefunds(receipts) { // R25/R26/R29
+    const expenses = receipts.filter(r => r.kind === "EXPENSE");
+    for (const r of receipts.filter(r => r.kind === "REFUND" && !r.__closedPair)) {
+      const hit = expenses.find(e => !e.dropped && !e.closed &&
+        sameMerchant(e.merchant, r.merchant) &&
+        (r.paidAt - e.paidAt) >= -CLOCK_TOLERANCE && (r.paidAt - e.paidAt) <= REFUND_WINDOW &&
+        (e.__refunded || 0) + r.amountMinor <= e.amountMinor);
+      if (hit) { r.refundOfIndex = receipts.indexOf(hit); hit.__refunded = (hit.__refunded || 0) + r.amountMinor; }
+    }
+  }
+  function settleRefunds(receipts) { // R24
+    const byExpense = new Map();
+    for (const r of receipts) {
+      if (r.kind !== "REFUND" || r.refundOfIndex == null) continue;
+      const e = receipts[r.refundOfIndex];
+      if (!byExpense.has(e)) byExpense.set(e, []);
+      byExpense.get(e).push(r);
+    }
+    for (const [expense, refunds] of byExpense) {
+      const refunded = refunds.reduce((n, r) => n + r.amountMinor, 0);
+      if (refunded >= expense.amountMinor) {
+        expense.dropped = true;
+        refunds.forEach(r => { r.dropped = true; r.refundOfIndex = null; });
+      }
+    }
+  }
+  function ingestListRows(s, receipts, fingerprint) { // R27：跳过 dropped/needsDetail
+    const list = receipts.filter(r => !r.dropped && !r.needsDetail);
+    const byReceipt = new Map();
+    for (const r of list.filter(r => r.kind === "EXPENSE")) byReceipt.set(r, ingest(s, r, fingerprint));
+    return list.map(r => {
+      if (r.kind === "EXPENSE") return byReceipt.get(r);
+      const origin = r.refundOfIndex != null ? receipts[r.refundOfIndex] : null;
+      const originResult = origin ? byReceipt.get(origin) : null;
+      if (originResult && originResult.transaction) {
+        r.refundOf = originResult.transaction.id;
+        r.flags = (r.flags || []).filter(f => f !== "退款需人工关联原支出");
+        if (!r.flags.length) r.status = "POSTED";
+      }
+      return ingest(s, r, fingerprint);
+    });
+  }
+  return { CATEGORIES, KINDS, CURRENCIES, clone, emptyState, moneyToMinor, validateState, overlap, classify, autoTrip, recomputeAssignments, tripPhase, addTrip, changeTrip, endTrip, cancelTrip, assign, restoreAuto, addTransaction, editTransaction, discard, removeTransaction, removeTransactions, restoreDeletedTransactions, removeTrip, parseReceipt, ingest, totals, preview, parseListRows, ingestListRows, sameMerchant };
+});
+
+</script><script>
+(function (root) {
+  "use strict";
+  let memory = LedgerCore.emptyState();
+  const native = typeof root.AndroidStore !== "undefined";
+  function read() {
+    if (!native) return LedgerCore.clone(memory);
+    const response = JSON.parse(root.AndroidStore.load());
+    if (!response.ok) throw new Error(response.error || "无法打开加密账本，未重置数据");
+    return LedgerCore.validateState(response.state == null ? LedgerCore.emptyState() : response.state);
+  }
+  function update(operation) {
+    for (let attempt = 0; attempt < 4; attempt++) {
+      const before = read(); const state = LedgerCore.clone(before); const result = operation(state);
+      LedgerCore.validateState(state);
+      if (!native) { state.revision++; memory = state; return result; }
+      const response = JSON.parse(root.AndroidStore.save(JSON.stringify(state), before.revision));
+      if (response.ok) return result;
+      if (!response.conflict) throw new Error(response.error || "保存失败：本次改动未入账");
+    }
+    throw new Error("账本正在被另一操作更新，请重试；未覆盖其他记录");
+  }
+  function fingerprint(text) {
+    if (native) return String(root.AndroidStore.fingerprint(text));
+    return "preview:" + text;
+  }
+  root.LedgerRepository = { read, update, native, fingerprint };
+})(window);
+
+</script><script>
+(function () {
+  "use strict";
+  const C = LedgerCore, R = LedgerRepository;
+  const $ = id => document.getElementById(id);
+  const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const symbols = { CNY: "¥", USD: "$", EUR: "€", HKD: "HK$" };
+  const money = (minor, currency = "CNY") => (symbols[currency] || currency + " ") + (minor / 100).toFixed(2);
+  const time = value => new Date(value).toLocaleString("zh-CN", { year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+  const timezone = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || "设备本地时区"; } catch (_) { return "设备本地时区"; } };
+  const dateInput = value => { const d = new Date(value), p = n => String(n).padStart(2, "0"); return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + "T" + p(d.getHours()) + ":" + p(d.getMinutes()) + ":" + p(d.getSeconds()); };
+  const parseTime = value => { const n = new Date(value).getTime(); if (!Number.isSafeInteger(n)) throw new Error("请选择有效日期与时间"); return n; };
+  let state = null, modalSubmit = null, toastTimer;
+  let batchMode = false, visibleIds = []; const batchSelected = new Set();
+  function toast(message) { $("toast").textContent = message; $("toast").hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { $("toast").hidden = true; }, 4800); }
+  function safely(fn) { try { return fn(); } catch (e) { toast(e.message || "操作失败"); return null; } }
+  function tripName(id) { const t = state && state.trips.find(x => x.id === id); return t ? t.name : "日常消费"; }
+  function options(values, current) { return values.map(v => '<option value="' + esc(v.value) + '"' + (v.value === current ? " selected" : "") + '>' + esc(v.label) + '</option>').join(""); }
+  function tripOptions(current) { return options([{ value: "", label: "日常消费（人工锁定）" }].concat(state.trips.map(t => ({ value: t.id, label: t.name + " · " + C.tripPhase(t, Date.now()) }))), current || ""); }
+  function scopeFilter(t) { const scope = $("scope").value; return scope === "all" || (scope === "daily" ? t.tripId === null : t.tripId === scope); }
+  function render() {
+    try { state = R.read(); $("fatal").hidden = true; } catch (e) { $("fatal").hidden = false; $("fatal").textContent = e.message + "。请勿清除应用数据。"; return; }
+    const oldScope = $("scope").value || "all";
+    $("scope").innerHTML = options([{ value: "all", label: "全部账本" }, { value: "daily", label: "日常消费" }].concat(state.trips.map(t => ({ value: t.id, label: t.name }))), oldScope);
+    if (!$("scope").value) $("scope").value = "all";
+    $("scope-name").textContent = $("scope").value === "all" ? "全部账本" : $("scope").value === "daily" ? "日常消费" : tripName($("scope").value);
+    const totals = C.totals(state, scopeFilter), cny = totals.CNY || { expense: 0, refund: 0, net: 0, review: 0 };
+    $("net-total").textContent = money(cny.net); $("expense-total").textContent = money(cny.expense); $("refund-total").textContent = money(cny.refund);
+    $("other-currencies").textContent = Object.keys(totals).filter(c => c !== "CNY").map(c => c + " 净消费 " + money(totals[c].net, c)).join(" · ");
+    $("review-count").textContent = state.transactions.filter(t => scopeFilter(t) && t.status === "REVIEW").length + " 笔";
+    const active = state.trips.find(t => C.tripPhase(t, Date.now()) === "进行中"); $("active-trip").textContent = active ? active.name : "日常消费";
+    const search = $("search").value.trim().toLowerCase(), status = $("status-filter").value;
+    const list = state.transactions.filter(t => scopeFilter(t) && (status === "all" || t.status === status) && (!search || (t.merchant + t.category + tripName(t.tripId)).toLowerCase().includes(search))).sort((a, b) => b.paidAt - a.paidAt);
+    visibleIds = list.map(t => t.id);
+    for (const id of Array.from(batchSelected)) if (!state.transactions.some(t => t.id === id)) batchSelected.delete(id);
+    $("batch-bar").hidden = !batchMode;
+    $("batch-toggle").textContent = batchMode ? "退出批量" : "批量选择";
+    $("batch-count").textContent = "已选 " + batchSelected.size + " 笔";
+    $("batch-delete").disabled = !batchSelected.size;
+    const restorable = state.audit.filter(x => x.action === "删除交易" && x.before && !state.transactions.some(t => t.id === x.objectId));
+    $("restore-deleted").hidden = !restorable.length;
+    $("restore-deleted").textContent = "恢复被删交易（" + restorable.length + " 笔）";
+    $("transactions").innerHTML = list.length ? list.map(t => {
+      const sign = t.kind === "REFUND" ? "+" : t.kind === "EXPENSE" ? "−" : "";
+      const cls = t.kind === "REFUND" ? "refund" : t.kind === "EXPENSE" ? "expense" : "movement";
+      const picked = batchMode && batchSelected.has(t.id);
+      return '<button type="button" class="transaction' + (picked ? " selected" : "") + '" data-tx="' + esc(t.id) + '"' + (batchMode ? ' aria-pressed="' + picked + '"' : '') + '>' + (batchMode ? '<span class="batch-check">' + (picked ? "✓" : "") + '</span>' : '') + '<span class="category-icon">' + esc(t.category.slice(0, 1)) + '</span><span class="tx-main"><strong>' + esc(t.merchant) + '</strong><span class="tx-meta"><span>' + esc(time(t.paidAt)) + '</span><span>' + esc(t.category) + ' · ' + esc(tripName(t.tripId)) + '</span>' + (t.assignmentMode === "MANUAL" ? '<span class="badge">手动归属</span>' : "") + '</span></span><span class="tx-right"><span class="amount-' + cls + '">' + sign + esc(money(t.amountMinor, t.currency)) + '</span><br><span class="badge ' + (t.status === "REVIEW" ? "warning" : "") + '">' + (t.status === "REVIEW" ? "待复核" : t.kind === "MOVEMENT" ? "资金往来" : "已入账") + '</span></span></button>';
+    }).join("") : '<div class="empty"><strong>这里还没有消费记录</strong><p>记一笔，或到“识别”处理单笔付款文字。<br>电脑预览可在设置中载入虚构示例。</p></div>';
+    renderTrips(); renderAudit(); renderMonitor();
+  }
+  function renderTrips() {
+    $("trips").innerHTML = state.trips.slice().sort((a, b) => b.startAt - a.startAt).map(t => {
+      const b = C.totals(state, x => x.tripId === t.id).CNY || { net: 0 };
+      const phase = C.tripPhase(t, Date.now()), locked = state.transactions.filter(x => x.tripId === t.id && x.assignmentMode === "MANUAL").length;
+      return '<article class="trip-card"><div class="section-heading"><h4>' + esc(t.name) + '</h4><span class="tag">' + esc(phase) + '</span></div><div class="subtle">' + esc(time(t.startAt)) + '<br>至 ' + esc(t.endAt == null ? "手动结束" : time(t.endAt)) + '<br>' + esc(t.timezone) + '</div><div class="trip-total">' + esc(money(b.net)) + '<span class="subtle"> CNY 净消费</span></div><div class="subtle">人工锁定 ' + locked + ' 笔 · 取消行程仍保留历史账目</div><div class="button-row"><button type="button" class="secondary" data-trip-action="edit" data-trip-id="' + esc(t.id) + '">调整区间</button>' + (t.endAt == null && t.status === "NORMAL" ? '<button type="button" class="primary" data-trip-action="end" data-trip-id="' + esc(t.id) + '">结束行程</button>' : "") + (t.status === "NORMAL" ? '<button type="button" class="secondary" data-trip-action="cancel" data-trip-id="' + esc(t.id) + '">取消行程</button>' : "") + '<button type="button" class="danger-button" data-trip-action="delete" data-trip-id="' + esc(t.id) + '">删除行程</button></div></article>';
+    }).join("") || '<div class="empty"><strong>先为一段旅途取个名字</strong><p>支持回填起点，也能把提前买的票手动归入行程。</p></div>';
+  }
+  function renderAudit() { $("audit").innerHTML = state.audit.slice(-12).reverse().map(a => '<div class="audit-entry">' + esc(a.action) + '<time>' + esc(time(a.at)) + '</time></div>').join("") || '<p class="subtle">尚无修改记录。</p>'; }
+  function renderMonitor() {
+    if (!R.native) { $("monitor-state").textContent = "电脑预览不具备跨应用监测。下方按钮不会申请电脑屏幕权限。"; ["open-accessibility", "enable-monitor", "stop-monitor", "auto-resume", "battery-exempt", "app-settings"].forEach(id => $(id).disabled = true); return; }
+    try {
+      const m = JSON.parse(AndroidStore.monitorStatus());
+      $("monitor-state").textContent = (m.enabled ? "监测已启用" : "监测已停止") + " · " + (m.connected ? "系统服务已连接" : "系统服务未连接，可能漏记") + " · " + m.lastStatus;
+      document.querySelectorAll('input[name="allowed"]').forEach(input => input.checked = (m.packages || []).includes(input.value));
+      $("auto-resume").checked = AndroidStore.autoResumeEnabled();
+      $("battery-exempt").textContent = AndroidStore.batteryExempt() ? "已在电池优化白名单" : "加入电池优化白名单";
+    } catch (e) { $("monitor-state").textContent = "监测状态读取失败：" + e.message; }
+  }
+  function showForm(title, body, handler, saveLabel = "保存") {
+    $("modal-title").textContent = title; $("modal-body").innerHTML = body; $("save-modal").textContent = saveLabel; $("modal-error").hidden = true; modalSubmit = handler;
+    if (!$("modal").open) $("modal").showModal();
+  }
+  function commit(operation, success) { const result = R.update(operation); render(); toast(success || "已保存"); return result; }
+  function previewOperation(title, operation) {
+    const before = R.read(), p = C.preview(before, operation);
+    const rows = p.affected.slice(0, 12).map(x => '<div class="preview-table">' + esc(x.merchant) + '：' + esc(tripName(x.oldTrip)) + ' → ' + esc(x.newTrip ? (p.next.trips.find(t => t.id === x.newTrip) || {}).name : "日常消费") + '</div>').join("");
+    const amount = Object.keys(p.affectedByCurrency).map(c => c + " 支出 " + money(p.affectedByCurrency[c].expense, c) + "／退款 " + money(p.affectedByCurrency[c].refund, c)).join("；");
+    showForm(title + " · 确认影响", '<div class="notice">将重新归属 ' + p.affectedCount + ' 笔交易。人工锁定的归属不因时间区间变化被覆盖。</div><p class="subtle">' + esc(amount || "没有已有交易受影响") + '</p>' + rows + (p.affected.length > 12 ? '<p class="subtle">另有 ' + (p.affected.length - 12) + ' 笔。</p>' : ""), () => {
+      commit(s => { if (s.revision !== before.revision) throw new Error("账本在预览后发生变化，请取消并重新预览"); return operation(s); }, "区间与归属已保存");
+    }, "确认保存");
+  }
+  function newTrip() {
+    showForm("新建行程", '<label>行程名称<input name="name" required maxlength="80" placeholder="例如：冬日短途"></label><label>开始时间<input name="start" type="datetime-local" step="1" required value="' + dateInput(Date.now()) + '"></label><label>结束时间（可空，之后手动结束）<input name="end" type="datetime-local" step="1"></label><p class="subtle">支持过去与未来起点。时区：' + esc(timezone()) + '。存在未结束行程时，请先结束它。</p>', form => {
+      const input = { name: form.get("name"), startAt: parseTime(form.get("start")), endAt: form.get("end") ? parseTime(form.get("end")) : null, timezone: timezone() };
+      previewOperation("新建行程", s => C.addTrip(s, input)); return false;
+    }, "预览影响");
+  }
+  function tripAction(action, tripId) {
+    const t = state.trips.find(x => x.id === tripId); if (!t) return;
+    if (action === "edit") {
+      showForm("调整行程区间", '<label>行程名称<input name="name" required value="' + esc(t.name) + '"></label><label>开始时间<input name="start" type="datetime-local" step="1" required value="' + dateInput(t.startAt) + '"></label><label>结束时间（可空）<input name="end" type="datetime-local" step="1" value="' + (t.endAt == null ? "" : dateInput(t.endAt)) + '"></label>', form => {
+        const patch = { name: String(form.get("name")).trim(), startAt: parseTime(form.get("start")), endAt: form.get("end") ? parseTime(form.get("end")) : null };
+        previewOperation("调整区间", s => C.changeTrip(s, tripId, patch)); return false;
+      }, "预览影响");
+    } else if (action === "end") {
+      showForm("结束行程", '<label>结束时间<input name="end" type="datetime-local" step="1" required value="' + dateInput(Date.now()) + '"></label><label>下一段行程名称（留空＝仅结束）<input name="next" maxlength="80" placeholder="留空，后续消费归为日常"></label><div class="notice">结束行程不会停止监测。新行程默认从该结束时刻开始。</div>', form => {
+        const end = parseTime(form.get("end")), next = String(form.get("next") || "").trim(); previewOperation(next ? "结束并新建" : "仅结束行程", s => C.endTrip(s, tripId, end, next)); return false;
+      }, "预览影响");
+    } else if (action === "cancel") {
+      showForm("取消行程，不删除账目", '<label>结束时间<input name="end" type="datetime-local" step="1" required value="' + dateInput(t.endAt == null ? Math.max(Date.now(), t.startAt + 1000) : t.endAt) + '"></label><label class="checkbox-label"><input name="daily" type="checkbox">把未人工锁定的该行程消费转回日常</label><p class="subtle">默认保留账目在取消行程下。选择转回日常会显式锁定这些记录的日常归属。</p>', form => {
+        const end = parseTime(form.get("end")), daily = !!form.get("daily"); previewOperation("取消行程", s => C.cancelTrip(s, tripId, end, daily)); return false;
+      }, "预览影响");
+    } else if (action === "delete") {
+      const affected = state.transactions.filter(x => x.tripId === tripId).length;
+      showForm("删除这个行程？", '<div class="notice">行程本身会被删除；已归属它的 ' + affected + ' 笔消费不会删除，会转为「日常消费（人工锁定）」，修改记录可追溯。</div><p>' + esc(t.name) + ' · ' + esc(C.tripPhase(t, Date.now())) + '</p>', () => commit(s => C.removeTrip(s, tripId), "行程已删除，相关消费转为日常"), "确认删除");
+    }
+  }
+  function newTransaction() {
+    const refunds = state.transactions.filter(t => t.kind === "EXPENSE" && t.status === "POSTED");
+    showForm("记一笔", '<label>商家／收款方<input name="merchant" required maxlength="120" placeholder="例如：街角米粉店"></label><div class="form-grid"><label>金额<input name="amount" type="text" inputmode="decimal" required placeholder="0.00"></label><label>币种<select name="currency">' + options(C.CURRENCIES.map(x => ({ value: x, label: x })), "CNY") + '</select></label></div><label>实际付款时间<input name="paidAt" type="datetime-local" step="1" required value="' + dateInput(Date.now()) + '"></label><div class="form-grid"><label>性质<select name="kind"><option value="EXPENSE">消费支出</option><option value="REFUND">退款</option><option value="MOVEMENT">资金往来／押金等</option></select></label><label>类别<select name="category"><option value="">按商家自动判断</option>' + options(C.CATEGORIES.map(x => ({ value: x, label: x })), "") + '</select></label></div><label>归属<select name="trip"><option value="AUTO">按时间自动归属</option>' + tripOptions(null) + '</select></label><label>退款关联原支出（仅退款时使用）<select name="refundOf"><option value="">未关联</option>' + options(refunds.map(t => ({ value: t.id, label: t.merchant + " · " + money(t.amountMinor, t.currency) })), "") + '</select></label><p class="subtle">手动指定行程可以覆盖提前购票；未关联退款先不计入已入账。</p>', form => {
+      const kind = form.get("kind"), refundOf = kind === "REFUND" ? form.get("refundOf") || null : null;
+      const input = { merchant: form.get("merchant"), amount: form.get("amount"), currency: form.get("currency"), paidAt: parseTime(form.get("paidAt")), kind, refundOf, category: form.get("category") || undefined };
+      if (form.get("trip") !== "AUTO") { input.assignmentMode = "MANUAL"; input.tripId = form.get("trip") || null; }
+      commit(s => { const t = C.addTransaction(s, input, true); if (kind === "REFUND" && !refundOf) { t.status = "REVIEW"; t.flags.push("退款需人工关联原支出"); } }, "已记录");
+    });
+  }
+  function confirmDelete(txId) {
+    const t = state.transactions.find(x => x.id === txId); if (!t) return;
+    showForm("删除这笔交易？", '<div class="notice">删除后不可撤销；修改记录里会保留“删除交易”。</div><p>' + esc(t.merchant) + ' · ' + esc(money(t.amountMinor, t.currency)) + ' · ' + esc(time(t.paidAt)) + '</p>', () => commit(s => C.removeTransaction(s, txId), "已删除这笔记录"), "确认删除");
+  }
+  function txDetail(txId) {
+    const t = state.transactions.find(x => x.id === txId); if (!t) return;
+    const body = '<div class="detail-note">来源：' + esc(t.source) + '<br>首次识别：' + esc(time(t.observedAt)) + '<br>当前归属：' + esc(tripName(t.tripId)) + '（' + (t.assignmentMode === "MANUAL" ? "人工锁定" : "自动") + '）<br>分类依据：' + esc(t.categoryReason) + '<br>观察次数：' + t.observationCount + (t.timeApprox ? '<br>付款时间目前使用识别时间代替' : "") + (t.flags.length ? '<br>待核原因：' + esc(t.flags.join("；")) : "") + '</div><label>商家<input name="merchant" required value="' + esc(t.merchant) + '"></label><label>金额（' + esc(t.currency) + '）<input name="amount" required inputmode="decimal" value="' + (t.amountMinor / 100).toFixed(2) + '"></label><label>实际付款时间<input name="paidAt" type="datetime-local" step="1" required value="' + dateInput(t.paidAt) + '"></label><label>类别<select name="category">' + options(C.CATEGORIES.map(x => ({ value: x, label: x })), t.category) + '</select></label><label>归属<select name="trip"><option value="KEEP">保持原归属</option>' + tripOptions(t.tripId) + '</select></label><label class="checkbox-label"><input name="rule" type="checkbox">仅为该商家建立以后使用的分类规则</label>' + (t.status === "REVIEW" ? '<label class="checkbox-label"><input name="confirm" type="checkbox">我已核实金额、商家、时间和是否重复，确认入账</label>' : "") + '<div class="mini-buttons"><button type="button" class="secondary" id="restore-auto">恢复按时间自动归属</button>' + (t.status === "REVIEW" ? '<button type="button" class="danger-button" id="discard-candidate">排除这条候选</button>' : "") + (t.kind === "REFUND" && !t.refundOf ? '<button type="button" class="secondary" id="link-refund">关联原支出</button>' : "") + '<button type="button" class="danger-button" id="delete-tx">删除这笔</button></div>';
+    showForm("交易详情与调整", body, form => {
+      const confirm = !!form.get("confirm");
+      if (confirm && t.kind === "REFUND" && !t.refundOf) throw new Error("请先关联原支出，再确认退款");
+      const patch = { merchant: form.get("merchant"), amount: form.get("amount"), paidAt: parseTime(form.get("paidAt")), category: form.get("category"), rule: !!form.get("rule"), confirm };
+      commit(s => { C.editTransaction(s, txId, patch); if (form.get("trip") !== "KEEP") C.assign(s, txId, form.get("trip") || null); }, "本笔调整已保存");
+    });
+    $("modal-body").querySelector('select[name="trip"]').value = "KEEP";
+    $("restore-auto").addEventListener("click", () => safely(() => { commit(s => C.restoreAuto(s, txId), "已恢复自动归属"); $("modal").close(); }));
+    if ($("discard-candidate")) $("discard-candidate").addEventListener("click", () => {
+      showForm("确认排除识别候选", '<div class="notice">仅排除这条待复核候选，不会删除已入账交易。操作保留在修改记录中。</div><p>' + esc(t.merchant) + ' · ' + esc(money(t.amountMinor, t.currency)) + '</p>', () => commit(s => C.discard(s, txId), "候选已排除"), "确认排除");
+    });
+    if ($("link-refund")) $("link-refund").addEventListener("click", () => linkRefund(txId));
+    $("delete-tx").addEventListener("click", () => confirmDelete(txId));
+  }
+  function linkRefund(txId) {
+    const t = state.transactions.find(x => x.id === txId), originals = state.transactions.filter(x => x.kind === "EXPENSE" && x.status === "POSTED" && x.currency === t.currency);
+    showForm("关联退款原支出", '<label>原支出<select name="original" required><option value="">请选择</option>' + options(originals.map(x => ({ value: x.id, label: x.merchant + " · " + money(x.amountMinor, x.currency) + " · " + time(x.paidAt) })), "") + '</select></label><div class="notice">默认继承原支出的归属；如果此退款已人工指定其他归属，则保留。累计退款不能超过原支出。</div>', form => {
+      commit(s => {
+        const refund = s.transactions.find(x => x.id === txId), original = s.transactions.find(x => x.id === form.get("original"));
+        if (!original || original.kind !== "EXPENSE") throw new Error("请选择原支出");
+        const before = C.clone(refund); refund.refundOf = original.id;
+        if (refund.assignmentMode === "AUTO") { refund.tripId = original.tripId; refund.assignmentMode = "MANUAL"; }
+        C.editTransaction(s, txId, { confirm: true });
+        s.audit.push({ id: "link_" + Date.now(), at: Date.now(), action: "关联退款", objectId: txId, before, after: C.clone(refund) });
+      }, "退款已关联并入账");
+    }, "确认关联并入账");
+  }
+  function exampleReceipt() { return "付款成功\n商家名称：示例米粉店（虚构）\n实付金额：24.00元\n付款时间：" + dateInput(Date.now()).replace("T", " ") + "\n交易单号：DEMO" + Date.now(); }
+  function parseReceipt() {
+    const parsed = C.parseReceipt($("receipt-text").value, Date.now(), $("receipt-source").value);
+    $("receipt-result").hidden = false;
+    if (!parsed.ok) { $("receipt-result").textContent = parsed.reason; return; }
+    const result = commit(s => C.ingest(s, parsed.receipt, R.fingerprint));
+    const label = { ADDED: "自动入账", REVIEW: "进入待复核", DUPLICATE: "同笔交易：仅增加观察次数", CONFLICT: "同标识金额冲突：保留原值并待核" }[result.kind];
+    $("receipt-result").textContent = label + " · " + result.transaction.merchant + " · " + money(result.transaction.amountMinor, result.transaction.currency) + (result.transaction.flags.length ? " · " + result.transaction.flags.join("；") : "");
+    if (result.kind !== "DUPLICATE" && result.transaction && (!result.transaction.category || result.transaction.category === "未分类")) offerClassification(result.transaction.id);
+    $("receipt-text").value = "";
+  }
+  function scanBillList() {
+    if (!R.native) throw new Error("电脑预览不支持扫描手机账单");
+    AndroidStore.requestBillListScan();
+    let tries = 0;
+    const timer = setInterval(() => {
+      const text = AndroidStore.takeBillListText();
+      if (text) { clearInterval(timer); importBillList(text); return; }
+      if (++tries > 15) {
+        clearInterval(timer);
+        toast("没取到支付宝账单文本：请把支付宝账单列表放在前台，并确认无障碍已开启");
+      }
+    }, 300);
+  }
+  function importBillList(text) {
+    const receipts = C.parseListRows(text, Date.now(), "com.eg.android.AlipayGphone");
+    if (!receipts.length) { toast("没有解析到账单行（页面可能不支持或文本不完整）"); return; }
+    const usable = receipts.filter(r => !r.dropped && !r.needsDetail);
+    const refunds = usable.filter(r => r.kind === "REFUND").length;
+    showForm("导入账单列表", '<div class="notice">解析到 ' + receipts.length + ' 行：可入账 ' + usable.length + ' 行（其中退款 ' + refunds + ' 行），其余为退款合并/待详情/已跳过。</div><p class="subtle">单次导入，不做批量识别模式；导入后可逐条在账本核对。</p>', () => {
+      commit(s => { C.ingestListRows(s, receipts, R.fingerprint); }, "账单列表已导入");
+    }, "确认导入");
+  }
+  function loadDemo() {
+    if (R.native) throw new Error("虚构演示数据仅在电脑预览提供");
+    if (state.transactions.length || state.trips.length) throw new Error("请刷新空白预览后再载入示例；不会覆盖已有记录");
+    const now = Date.now();
+    commit(s => {
+      const trip = C.addTrip(s, { name: "冬日短途 · 虚构示例", startAt: now - 86400000, timezone: timezone() });
+      C.addTransaction(s, { merchant: "示例米粉店 · 虚构", amount: "24.00", paidAt: now - 3600000, source: "虚构交互示例" }, true);
+      C.addTransaction(s, { merchant: "示例民宿 · 虚构", amount: "268.00", paidAt: now - 7200000, source: "虚构交互示例" }, true);
+      const ticket = C.addTransaction(s, { merchant: "示例景区门票 · 虚构", amount: "80.00", paidAt: now - 5 * 86400000, source: "虚构交互示例" }, true); C.assign(s, ticket.id, trip.id);
+      C.addTransaction(s, { merchant: "示例便利店 · 虚构", amount: "12.50", paidAt: now - 3 * 86400000, source: "虚构交互示例" }, true);
+      C.addTransaction(s, { merchant: "未知收款方 · 虚构", amount: "35.00", paidAt: now - 1200000, status: "REVIEW", flags: ["商家待核"], source: "虚构交互示例" }, false);
+    }, "已载入虚构示例，刷新将清空");
+  }
+  document.querySelectorAll("[data-tab]").forEach(button => button.addEventListener("click", () => {
+    document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("active", b === button)); document.querySelectorAll(".panel").forEach(p => p.hidden = p.id !== "panel-" + button.dataset.tab); render();
+  }));
+  $("scope").addEventListener("change", render); $("status-filter").addEventListener("change", render); $("search").addEventListener("input", render);
+  $("add-transaction").addEventListener("click", () => safely(newTransaction)); $("add-trip").addEventListener("click", () => safely(newTrip));
+  $("transactions").addEventListener("click", e => {
+    const button = e.target.closest("[data-tx]"); if (!button) return;
+    if (batchMode) { const id = button.dataset.tx; if (batchSelected.has(id)) batchSelected.delete(id); else batchSelected.add(id); render(); return; }
+    safely(() => txDetail(button.dataset.tx));
+  });
+  $("batch-toggle").addEventListener("click", () => { batchMode = !batchMode; batchSelected.clear(); render(); });
+  $("batch-all").addEventListener("click", () => {
+    const all = visibleIds.length > 0 && visibleIds.every(id => batchSelected.has(id));
+    visibleIds.forEach(id => all ? batchSelected.delete(id) : batchSelected.add(id));
+    render();
+  });
+  $("batch-cancel").addEventListener("click", () => { batchMode = false; batchSelected.clear(); render(); });
+  $("batch-delete").addEventListener("click", () => safely(() => {
+    if (!batchSelected.size) throw new Error("请先选择要删除的记录");
+    const chosen = state.transactions.filter(t => batchSelected.has(t.id));
+    const review = chosen.filter(t => t.status === "REVIEW").length;
+    const sample = chosen.slice(0, 6).map(t => '<div class="preview-table">' + esc(t.merchant) + ' · ' + esc(money(t.amountMinor, t.currency)) + ' · ' + (t.status === "REVIEW" ? "待复核" : "已入账") + '</div>').join("");
+    showForm("批量删除 " + chosen.length + " 笔记录？", '<div class="notice">删除后不可撤销；修改记录里会逐笔保留“删除交易”。含关联退款的支出不能单独删除（需连同退款一起选中）。</div><p class="subtle">待复核 ' + review + ' 笔 · 已入账 ' + (chosen.length - review) + ' 笔</p>' + sample + (chosen.length > 6 ? '<p class="subtle">另有 ' + (chosen.length - 6) + ' 笔。</p>' : ""), () => {
+      commit(s => C.removeTransactions(s, Array.from(batchSelected)), "已删除 " + chosen.length + " 笔记录");
+      batchSelected.clear();
+    }, "确认删除");
+  }));
+  $("restore-deleted").addEventListener("click", () => safely(() => {
+    const n = state.audit.filter(x => x.action === "删除交易" && x.before && !state.transactions.some(t => t.id === x.objectId)).length;
+    if (!n) throw new Error("没有可恢复的被删交易");
+    showForm("恢复被删交易？", '<div class="notice">将从「删除交易」的修改记录快照恢复 ' + n + ' 笔交易；已存在的记录不会重复添加，操作写入修改记录。</div>', () => {
+      commit(s => C.restoreDeletedTransactions(s), "已恢复被删交易");
+    }, "确认恢复");
+  }));
+  let swipeButton = null, swipeStartX = 0, swipeStartY = 0, swipeActive = false;
+  $("transactions").addEventListener("touchstart", e => {
+    if (batchMode) { swipeButton = null; return; }
+    swipeButton = e.target.closest("[data-tx]"); swipeActive = false;
+    if (!swipeButton) return;
+    swipeStartX = e.touches[0].clientX; swipeStartY = e.touches[0].clientY;
+    swipeButton.style.transition = "none";
+  }, { passive: true });
+  $("transactions").addEventListener("touchmove", e => {
+    if (!swipeButton) return;
+    const dx = e.touches[0].clientX - swipeStartX, dy = e.touches[0].clientY - swipeStartY;
+    if (!swipeActive) {
+      if (Math.abs(dx) < 18 || Math.abs(dx) <= Math.abs(dy)) return;
+      swipeActive = true;
+    }
+    if (dx < 0) { e.preventDefault(); swipeButton.style.transform = "translateX(" + Math.max(dx, -120) + "px)"; }
+  }, { passive: false });
+  $("transactions").addEventListener("touchend", () => {
+    if (!swipeButton) return;
+    const button = swipeButton, active = swipeActive;
+    const dx = parseFloat((button.style.transform.match(/-?\d+(?:\.\d+)?/) || ["0"])[0]);
+    swipeButton = null; swipeActive = false;
+    if (!active) return;
+    button.style.transform = ""; button.style.transition = "";
+    if (dx <= -80) safely(() => confirmDelete(button.dataset.tx));
+  });
+  $("trips").addEventListener("click", e => { const button = e.target.closest("[data-trip-action]"); if (button) safely(() => tripAction(button.dataset.tripAction, button.dataset.tripId)); });
+  $("receipt-example").addEventListener("click", () => { $("receipt-text").value = exampleReceipt(); $("receipt-source").value = "示例来源"; toast("已填入虚构凭证，不是真实消费"); });
+  $("parse-receipt").addEventListener("click", () => safely(parseReceipt)); $("scan-list").addEventListener("click", () => safely(scanBillList)); $("load-demo").addEventListener("click", () => safely(loadDemo));
+  $("modal-form").addEventListener("submit", e => {
+    e.preventDefault(); try { const result = modalSubmit(new FormData(e.target)); if (result !== false) { $("modal").close(); render(); } } catch (error) { $("modal-error").textContent = error.message; $("modal-error").hidden = false; }
+  });
+  ["close-modal", "cancel-modal"].forEach(id => $(id).addEventListener("click", () => $("modal").close()));
+  $("open-accessibility").addEventListener("click", () => safely(() => AndroidStore.openAccessibility()));
+  $("auto-resume").addEventListener("change", e => safely(() => {
+    if (!AndroidStore.setAutoResume(e.target.checked)) throw new Error("无法保存保活设置");
+    toast(e.target.checked ? "服务重连或重启后会自动恢复监测" : "服务重连后保持停止，需要手动开启");
+  }));
+  $("battery-exempt").addEventListener("click", () => safely(() => AndroidStore.requestBatteryExemption()));
+  $("app-settings").addEventListener("click", () => safely(() => AndroidStore.openAppSettings()));
+  $("enable-monitor").addEventListener("click", () => safely(() => {
+    const packages = Array.from(document.querySelectorAll('input[name="allowed"]:checked')).map(input => input.value);
+    const result = JSON.parse(AndroidStore.setMonitoring(true, JSON.stringify(packages))); if (!result.ok) throw new Error(result.error); renderMonitor(); toast("监测已开启：仅处理已勾选应用");
+  }));
+  $("stop-monitor").addEventListener("click", () => safely(() => { const result = JSON.parse(AndroidStore.setMonitoring(false, "[]")); if (!result.ok) throw new Error(result.error); renderMonitor(); toast("监测已停止"); }));
+  window.onLedgerChanged = () => { if (!$("modal").open) render(); };
+  function offerClassification(txId) {
+    const tx = state && state.transactions.find(t => t.id === txId);
+    if (!tx) return;
+    showForm("归类这笔消费",
+      '<p class="subtle">' + esc(tx.merchant) + ' · ' + esc(money(tx.amountMinor, tx.currency)) + ' · ' + esc(time(tx.paidAt)) + '</p>' +
+      '<label>消费类别<select name="category">' + options(C.CATEGORIES.map(v => ({ value: v, label: v })), tx.category) + '</select></label>' +
+      '<label>归属<select name="trip">' + tripOptions(tx.tripId || "") + '</select></label>' +
+      '<p class="subtle">选“日常消费（人工锁定）”表示不计入任何行程；也可以稍后在记录详情里修改。</p>',
+      form => {
+        commit(s => {
+          C.editTransaction(s, tx.id, { category: form.get("category") });
+          C.assign(s, tx.id, form.get("trip") || null);
+          const current = s.transactions.find(x => x.id === tx.id);
+          if (current && current.status !== "POSTED") C.editTransaction(s, tx.id, { confirm: true });
+        }, "已归类并确认入账");
+      }, "保存并确认");
+  }
+  window.offerClassification = offerClassification;
+  $("mode-banner").textContent = R.native ? "Android 离线源码原型：账本加密存于本机；页面文字识别不等于截图 OCR。" : "电脑交互预览：仅本页内存，刷新即清空；不具备跨应用监测，请勿输入真实敏感账目。";
+  $("load-demo").disabled = R.native;
+  render();
+})();
+
+</script>
+</body></html>
